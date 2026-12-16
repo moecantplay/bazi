@@ -32,11 +32,10 @@ npx serve apps/web/out               # any static file server works (without the
 End-to-end flows (Playwright) run against that export, served with production's headers, and with a local stand-in for the usage-counts tracker:
 
 ```sh
-pnpm --filter @daymaster/web e2e          # default look
-pnpm --filter @daymaster/web e2e:looks    # once per look: Explorer, Editorial, Instrument
+pnpm --filter @daymaster/web e2e
 ```
 
-CI (`.github/workflows/verify.yml`) runs `pnpm verify` and the E2E suite in every look on each push to `main` and each pull request.
+CI (`.github/workflows/verify.yml`) runs `pnpm verify` and the E2E suite on each push to `main` and each pull request.
 
 ### Deploying
 
@@ -57,8 +56,8 @@ The old address stays attached to the project, which hands readers over to the n
 apps/web                Next.js 15 (App Router, static export) + Tailwind. UI only:
                         no chart math, no reading prose. State = one versioned
                         localStorage document (daymaster.store.v2), read and written
-                        through lib/store.ts. Three looks (Explorer, Editorial,
-                        Instrument) on the same data. Optional, dormant-by-default
+                        through lib/store.ts. One design ("Drawn"): each day
+                        paints its own generative ink. Optional, dormant-by-default
                         usage counts through lib/analytics.ts.
 packages/bazi-engine    Pure TypeScript BaZi engine. Deps: luxon (IANA timezones)
                         + astronomy-engine (true solar time; the solar-term table is
@@ -75,7 +74,7 @@ packages/presentation   View-models between engine/content and the screens: what
 
 The engine computes facts; content phrases them; presentation shapes them for a screen; the web app renders them. Readings are seeded by `hash(birth data + ISO date)`, so the same person on the same day always sees the same reading.
 
-- `.claude/specs/foundation/DESIGN.md` — the design system: shared base plus the three looks.
+- `.claude/specs/foundation/DESIGN.md` — the pre-2026-12 design system (three looks), superseded by the "Drawn" revamp; its tokens live in `apps/web/src/app/tokens.css`.
 - `.claude/specs/foundation/VOICE.md` — the copy contract every line obeys.
 - `.claude/specs/` — how work is planned: milestones → tickets, each with requirements, design and tasks.
 - `.claude/specs/decisions.md` — every decision, linked to the ticket that records it.
@@ -96,12 +95,12 @@ City data comes from [GeoNames](https://www.geonames.org) (cities15000, CC BY 4.
 
 ## Screenshots
 
-Today in the three looks — Explorer, Editorial, Instrument (Fixture A, 2026-09-29, light theme):
+Today at night and by day, and You (iPhone size):
 
 <p>
-  <img src=".claude/specs/m19.8-foundations/07-docs-drift/screens/today-trail.png" alt="Today in the Explorer look" width="260">
-  <img src=".claude/specs/m19.8-foundations/07-docs-drift/screens/today-almanac.png" alt="Today in the Editorial look" width="260">
-  <img src=".claude/specs/m19.8-foundations/07-docs-drift/screens/today-dial.png" alt="Today in the Instrument look" width="260">
+  <img src="docs/screens/today-dark.png" alt="Today at night: the day's ink fills the screen behind the headline and hour pills" width="260">
+  <img src="docs/screens/today-light.png" alt="Today by day: the same reading on the paper scheme" width="260">
+  <img src="docs/screens/you-dark.png" alt="You: a portrait inked in your own elements" width="260">
 </p>
 
 ## Disclaimer

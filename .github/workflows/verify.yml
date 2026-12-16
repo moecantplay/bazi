@@ -1,5 +1,5 @@
 # Every push to main and every pull request: typecheck, lint, unit tests and
-# build (pnpm verify), then the E2E suite once per look against the static
+# build (pnpm verify), then the E2E suite against the static
 # export, under production's headers (M19.8-04), on desktop Chrome, an
 # Android phone and an iPhone (M19.8-09). Deploys stay manual.
 name: verify
@@ -35,7 +35,7 @@ jobs:
       - name: Install Chromium and WebKit for Playwright
         run: pnpm --filter @daymaster/web exec playwright install --with-deps chromium webkit
 
-      - name: E2E in every look
+      - name: E2E
         run: pnpm --filter @daymaster/web e2e:ci
 
       - name: Keep traces of failed E2E runs
