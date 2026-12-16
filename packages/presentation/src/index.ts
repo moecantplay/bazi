@@ -61,6 +61,7 @@ export type { DailyBundle } from "./reading.js";
 export { dayGuidanceFor } from "./guidance.js";
 export type { DayGuidance, GuidanceChip, GuidanceBundle } from "./guidance.js";
 export { bestHourMarkFor, routeWaypointsFor } from "./route-waypoints.js";
+export { hourBlocks, type HourBlock, type HourMark } from "./hour-blocks.js";
 export type { BestHourMark, RouteWaypoint, WaypointTiming } from "./route-waypoints.js";
 export {
   todayScreenModel,

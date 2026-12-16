@@ -1,7 +1,7 @@
 /**
- * The Chart screen's share row: the card image (Web Share sheet, or a straight
- * download) and the chart link (share sheet, or copied to the clipboard). The
- * status line under the buttons says what actually happened.
+ * The Chart screen's share row, two frosted pills: the card image (Web Share
+ * sheet, or a straight download) and the chart link (share sheet, or copied
+ * to the clipboard). The status line under the buttons says what happened.
  */
 
 "use client";
@@ -68,21 +68,21 @@ export function ShareActions({ sealContainerRef, pillarLine, archetype, birth }:
     <section className="flex flex-col gap-3">
       <p className="kicker">Share</p>
       <div className="flex flex-wrap gap-3">
-        <Button variant="quiet" onClick={() => void handleImage()}>
+        <Button variant="secondary" onClick={() => void handleImage()}>
           Share as image
         </Button>
-        <Button variant="quiet" onClick={() => void handleLink()}>
+        <Button variant="secondary" onClick={() => void handleLink()}>
           Copy chart link
         </Button>
       </div>
       {status && (
-        <p role="status" className="text-[13px] text-ink-soft">
+        <p role="status" className="text-[14px] text-ink">
           {status}
         </p>
       )}
-      <p className="text-[12px] leading-relaxed text-ink-soft">
-        The link carries only birth details — the chart is recomputed on the other side, and
-        nothing is stored anywhere but your devices.
+      <p className="text-[13px] leading-relaxed text-ink-soft">
+        The link carries only birth details. The chart is worked out again on the other side,
+        and nothing is stored anywhere but your devices.
       </p>
     </section>
   );

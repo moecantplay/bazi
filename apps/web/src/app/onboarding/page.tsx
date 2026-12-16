@@ -2,10 +2,11 @@
  * Onboarding orchestrator (M24-05): a Welcome screen with a chart-free
  * sample of today, then four gathering steps — date, time, city, and sex with
  * the disclaimer — ending straight on Today. No look step (the look is a
- * Settings choice) and no chart reveal. Progress dots track the four
- * gathering steps; Back is available on every step after Welcome. The bottom
- * tab nav is intentionally absent here — onboarding owns the viewport until a
- * chart exists.
+ * Settings choice) and no chart reveal. Today's ink, in the day's palette,
+ * runs behind the whole flow: full on Welcome, calm behind the questions.
+ * Progress segments track the four gathering steps; Back is available on
+ * every step after Welcome. The bottom tab nav is intentionally absent here —
+ * onboarding owns the viewport until a chart exists.
  *
  * Answers persist to sessionStorage as they're entered, so a refresh resumes
  * where the flow left off. The first step also offers "restore from a backup
@@ -30,7 +31,10 @@ import {
 import { ProgressDots } from "@/components/onboarding/progress-dots";
 import { LastStep } from "@/components/onboarding/last-step";
 import { TimeStep } from "@/components/onboarding/time-step";
+import { useTodayForAnyone } from "@/components/onboarding/use-today-for-anyone";
 import { WelcomeStep } from "@/components/onboarding/welcome-step";
+import { InkBackdrop } from "@/components/ink/ink-backdrop";
+import { Seal } from "@/components/seal";
 import { chartPreviewFor, isYearInRange } from "@daymaster/presentation";
 import { track, type OnboardingStepName } from "@/lib/analytics";
 import { importBackup, type ImportResult } from "@/lib/backup";
@@ -43,6 +47,8 @@ const GATHERING_STEPS = 4;
 const LAST_STEP = GATHERING_STEPS;
 /** Step names for usage counts, by index (M19.8-06); Welcome isn't counted. */
 const STEP_NAMES: (OnboardingStepName | null)[] = [null, "date", "time", "city", "sex"];
+/** The steps' calm ink keeps to the upper screen, clear of the inputs and the action. */
+const CALM_REGION = 0.6;
 
 const RESTORE_ERRORS: Record<Exclude<ImportResult, "ok">, string> = {
   invalid: "That file doesn’t look like a Daymaster backup.",
@@ -62,6 +68,8 @@ export default function OnboardingPage() {
   const [sharedChartWaiting, setSharedChartWaiting] = useState(false);
   const [finishError, setFinishError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const today = useTodayForAnyone();
+  const onWelcome = step === 0;
 
   useEffect(() => {
     setFlow(loadDraftEnvelope());
@@ -161,26 +169,42 @@ export default function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-paper">
-      <div className="mx-auto flex min-h-screen w-full max-w-app flex-col px-5 py-6">
-        <header className="flex h-10 items-center justify-between">
-          <div className="w-16">
-            {step > 0 && (
+    <div className="relative min-h-[100svh]">
+      {today && (
+        <InkBackdrop
+          seed={`welcome:${today.iso}:${today.element}`}
+          variant={onWelcome ? "full" : "calm"}
+          region={onWelcome ? undefined : CALM_REGION}
+        />
+      )}
+      {onWelcome && <div aria-hidden className="ink-scrim fixed inset-x-0 bottom-0 z-0 h-[64lvh]" />}
+
+      <div
+        className={`relative z-[1] mx-auto flex min-h-[100svh] w-full max-w-app flex-col px-6 pb-8 pt-12 ${onWelcome ? "lg:ml-[8vw] lg:max-w-[40rem] lg:pb-16" : ""}`}
+      >
+        {onWelcome ? (
+          <header className="flex items-center gap-2.5 text-[14px] font-semibold text-ink">
+            <Seal pillars={[]} size={20} />
+            Daymaster
+          </header>
+        ) : (
+          <header className="flex flex-col gap-3">
+            <div className="flex items-center justify-between">
               <button
                 type="button"
                 onClick={goBack}
-                className="text-sm text-ink-soft hover:text-ink"
+                className="-ml-2 min-h-[44px] px-2 text-[15px] text-ink-soft hover:text-ink"
               >
                 Back
               </button>
-            )}
-          </div>
-          {step > 0 && <ProgressDots total={GATHERING_STEPS} current={step - 1} />}
-          <div className="w-16" />
-        </header>
+              <span className="caption">{`${step} of ${GATHERING_STEPS}`}</span>
+            </div>
+            <ProgressDots total={GATHERING_STEPS} current={step - 1} />
+          </header>
+        )}
 
-        <main className="flex flex-1 flex-col pt-4">
-          {step === 0 && <WelcomeStep onNext={goNext} />}
+        <main className={`flex flex-1 flex-col ${onWelcome ? "pt-10" : "pt-14"}`}>
+          {step === 0 && <WelcomeStep today={today} onNext={goNext} />}
           {step === 1 && (
             <DateStep
               value={draft.date}
@@ -214,20 +238,20 @@ export default function OnboardingPage() {
           )}
         </main>
 
-        {step === 0 && (
-          <footer className="pb-2 pt-5 text-center">
+        {onWelcome && (
+          <footer className="flex flex-col items-center pt-3 text-center">
             {sharedChartWaiting && (
-              <p className="mb-3 text-[13px] leading-relaxed text-ink-soft">
-                A chart came with your link. Set up your own first — you&rsquo;ll find theirs
+              <p className="mb-2 text-[13px] leading-relaxed text-ink-soft">
+                A chart came with your link. Set up your own first, and you&rsquo;ll find theirs
                 waiting in People.
               </p>
             )}
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="tap-target text-[12px] text-ink-soft hover:text-ink"
+              className="min-h-[44px] whitespace-nowrap px-3 text-[13px] text-ink-soft hover:text-ink"
             >
-              Have a backup file? Restore it →
+              Have a backup file? Restore it
             </button>
             <input
               ref={fileInputRef}
@@ -244,7 +268,7 @@ export default function OnboardingPage() {
               }}
             />
             {restoreError && (
-              <p role="alert" className="mt-2 text-[13px] text-ink-soft">
+              <p role="alert" className="mt-1 text-[13px] text-ink-soft">
                 {restoreError}
               </p>
             )}

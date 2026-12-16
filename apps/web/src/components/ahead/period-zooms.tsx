@@ -17,6 +17,7 @@ import {
   type StoredProfile
 } from "@daymaster/presentation";
 import type { LuckPillar } from "@daymaster/bazi-engine";
+import { ChoicePill } from "@/components/plain/choice-pill";
 import { PlainCardList, PlainLeadBlock } from "@/components/plain/plain-reading";
 import { NextPreview, PeriodList } from "./ahead-lists";
 
@@ -28,6 +29,9 @@ function useSelectedInView(selectedKey: string | number) {
   }, [selectedKey]);
   return listRef;
 }
+
+/** A row of pills that scrolls sideways, edge to edge under the screen's gutter. */
+const PICKER_ROW = "-mx-5 flex gap-2 overflow-x-auto px-5 py-1 [scrollbar-width:none]";
 
 export interface MonthPick {
   year: number;
@@ -52,19 +56,14 @@ export function MonthZoom({ profile, pick, onPick }: MonthProps) {
 
   return (
     <>
-      <ul ref={monthsRef} className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1" aria-label={`Months of ${pick.year}`}>
+      <ul ref={monthsRef} className={PICKER_ROW} aria-label={`Months of ${pick.year}`}>
         {months.map((month) => {
           const selected = month.key === pick.month;
           return (
             <li key={month.key} className="flex-none">
-              <button
-                type="button"
-                aria-pressed={selected}
-                onClick={() => onPick({ year: pick.year, month: month.key })}
-                className={`rounded-full px-3.5 py-2 text-[13px] font-semibold ${selected ? "bg-anchor text-paper" : "bg-surface text-ink"}`}
-              >
+              <ChoicePill selected={selected} onClick={() => onPick({ year: pick.year, month: month.key })}>
                 {month.short}
-              </button>
+              </ChoicePill>
             </li>
           );
         })}
@@ -112,19 +111,14 @@ export function YearZoom({ profile, year, currentMonth, onPickYear, onOpenMonth 
 
   return (
     <>
-      <ul ref={yearsRef} className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1" aria-label="Pick a year">
+      <ul ref={yearsRef} className={PICKER_ROW} aria-label="Pick a year">
         {years.map((candidate) => {
           const selected = candidate === year;
           return (
             <li key={candidate} className="flex-none">
-              <button
-                type="button"
-                aria-pressed={selected}
-                onClick={() => onPickYear(candidate)}
-                className={`rounded-full px-3.5 py-2 text-[13px] font-semibold ${selected ? "bg-anchor text-paper" : "bg-surface text-ink"}`}
-              >
+              <ChoicePill selected={selected} onClick={() => onPickYear(candidate)}>
                 {candidate === currentMonth.year ? `${candidate} · now` : candidate}
-              </button>
+              </ChoicePill>
             </li>
           );
         })}
@@ -164,20 +158,15 @@ export function DecadeZoom({ profile, decades, index, currentIndex, thisYear, on
 
   return (
     <>
-      <ul ref={decadesRef} className="-mx-5 flex gap-1.5 overflow-x-auto px-5 pb-1" aria-label="Your ten-year stretches">
+      <ul ref={decadesRef} className={PICKER_ROW} aria-label="Your ten-year stretches">
         {decades.map((decade, position) => {
           const selected = position === index;
           return (
             <li key={decade.startYear} className="flex-none">
-              <button
-                type="button"
-                aria-pressed={selected}
-                onClick={() => onPickDecade(position)}
-                className={`flex flex-col items-center rounded-tile px-3.5 py-2 ${selected ? "bg-anchor text-paper" : "bg-surface text-ink"}`}
-              >
-                <span className="caption !text-current opacity-80">{position === currentIndex ? "Now" : "Ages"}</span>
-                <span className="font-display text-[16px]">{decadeAges(decade)}</span>
-              </button>
+              <ChoicePill selected={selected} onClick={() => onPickDecade(position)} className="flex-col gap-0.5 py-1.5">
+                <span className="text-[11px] font-medium leading-none opacity-80">{position === currentIndex ? "Now" : "Ages"}</span>
+                <span className="text-[15px] leading-tight">{decadeAges(decade)}</span>
+              </ChoicePill>
             </li>
           );
         })}

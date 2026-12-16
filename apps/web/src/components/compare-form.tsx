@@ -1,6 +1,6 @@
 /**
  * The second-person birth form for Compare: a name to file them under, then
- * date, time (or unknown), city, sex. One compact card rather than the
+ * date, time (or unknown), city, sex. One frosted panel rather than the
  * onboarding steps — the reader has done this before. Saving hands the name
  * and validated birth back to the screen, which stores them as a person.
  */
@@ -53,82 +53,84 @@ export function CompareForm({ onSave, hasSavedPeople = false, initialBirth }: Pr
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <p className="text-[15px] leading-relaxed text-ink-soft">
+    <div className="flex flex-col gap-5">
+      <p className="text-[16px] leading-relaxed text-ink-soft">
         {hasSavedPeople
           ? "Or add someone new. Their details stay on this device, like yours."
           : "Enter a second person’s birth details to read how your two charts meet. Their details stay on this device, like yours."}
       </p>
 
-      <label className="flex flex-col gap-2">
-        <span className="field-label">Their name</span>
-        <input
-          type="text"
-          value={name}
-          placeholder="So you can find them again"
-          onChange={(event) => setName(event.target.value)}
-          className="field-input placeholder:text-ink-soft"
-        />
-      </label>
-
-      <label className="flex flex-col gap-2">
-        <span className="field-label">Their birth date</span>
-        <PickerField
-          type="date"
-          hint="Tap to pick a date"
-          min="1900-01-01"
-          max="2100-12-31"
-          value={date}
-          onChange={(event) => setDate(event.target.value)}
-        />
-      </label>
-      {date.length > 0 && !dateOk && (
-        <p className="-mt-3 text-sm text-ink" role="alert">
-          That date is outside the supported range (1900&ndash;2100). Check the year.
-        </p>
-      )}
-
-      <div className="flex flex-col gap-2">
+      <div className="panel flex flex-col gap-6 p-5">
         <label className="flex flex-col gap-2">
-          <span className="field-label">Their birth time</span>
-          <PickerField
-            type="time"
-            hint="Tap to pick a time"
-            value={time}
-            disabled={unknownTime}
-            onChange={(event) => setTime(event.target.value)}
-            className="field-input disabled:opacity-40"
-          />
-        </label>
-        <label className="mt-1 flex items-center gap-3 text-sm text-ink">
+          <span className="field-label">Their name</span>
           <input
-            type="checkbox"
-            checked={unknownTime}
-            onChange={(event) => setUnknownTime(event.target.checked)}
-            className="h-4 w-4 accent-ink"
+            type="text"
+            value={name}
+            placeholder="So you can find them again"
+            onChange={(event) => setName(event.target.value)}
+            className="field-input placeholder:text-ink-soft"
           />
-          Time unknown — read three pillars
         </label>
-      </div>
 
-      <div className="flex flex-col gap-2">
-        <span className="field-label">Their birth city</span>
-        <CitySearch selected={city} onSelect={setCity} />
-      </div>
+        <label className="flex flex-col gap-2">
+          <span className="field-label">Their birth date</span>
+          <PickerField
+            type="date"
+            hint="Tap to pick a date"
+            min="1900-01-01"
+            max="2100-12-31"
+            value={date}
+            onChange={(event) => setDate(event.target.value)}
+          />
+        </label>
+        {date.length > 0 && !dateOk && (
+          <p className="-mt-3 text-sm text-ink" role="alert">
+            That date is outside the supported range (1900&ndash;2100). Check the year.
+          </p>
+        )}
 
-      <div className="flex flex-col gap-2">
-        <span className="field-label">Their sex at birth</span>
-        <SegmentedControl
-          options={SEX_OPTIONS}
-          value={sex}
-          onChange={setSex}
-          ariaLabel="Their sex at birth"
-        />
-      </div>
+        <div className="flex flex-col gap-2">
+          <label className="flex flex-col gap-2">
+            <span className="field-label">Their birth time</span>
+            <PickerField
+              type="time"
+              hint="Tap to pick a time"
+              value={time}
+              disabled={unknownTime}
+              onChange={(event) => setTime(event.target.value)}
+              className="field-input disabled:opacity-40"
+            />
+          </label>
+          <label className="mt-1 flex min-h-11 items-center gap-3 text-[15px] text-ink">
+            <input
+              type="checkbox"
+              checked={unknownTime}
+              onChange={(event) => setUnknownTime(event.target.checked)}
+              className="h-5 w-5 accent-ink"
+            />
+            Time unknown: read three pillars
+          </label>
+        </div>
 
-      <Button onClick={handleSave} disabled={!canSave}>
-        Read the pair
-      </Button>
+        <div className="flex flex-col gap-2">
+          <span className="field-label">Their birth city</span>
+          <CitySearch selected={city} onSelect={setCity} />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <span className="field-label">Their sex at birth</span>
+          <SegmentedControl
+            options={SEX_OPTIONS}
+            value={sex}
+            onChange={setSex}
+            ariaLabel="Their sex at birth"
+          />
+        </div>
+
+        <Button className="w-full" onClick={handleSave} disabled={!canSave}>
+          Read the pair
+        </Button>
+      </div>
     </div>
   );
 }

@@ -45,20 +45,18 @@ export function InstallHint() {
   }
 
   return (
-    <section>
+    <section className="flex flex-col gap-3">
       <h2 className="kicker">On your home screen</h2>
-      <p className="mt-3 text-[15px] leading-relaxed text-ink">
+      <p className="text-[15px] leading-relaxed text-ink">
         Installed, Daymaster opens like an app, works offline, and your chart is safer from
         browser storage cleanups.
       </p>
       {installPrompt ? (
-        <div className="mt-3">
-          <Button variant="quiet" onClick={() => void installPrompt.prompt()}>
-            Install Daymaster
-          </Button>
-        </div>
+        <Button variant="secondary" className="self-start" onClick={() => void installPrompt.prompt()}>
+          Install Daymaster
+        </Button>
       ) : (
-        <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">
+        <p className="text-[13px] leading-relaxed text-ink-soft">
           Install from your browser&rsquo;s menu — on iPhone: Share, then &ldquo;Add to Home
           Screen&rdquo;.
         </p>

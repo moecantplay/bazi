@@ -1,0 +1,181 @@
+/*
+ * Drawn tokens (v2). Two schemes: night (dark) and day (light, ink on warm
+ * paper). Every colour that differs is written once as light-dark(), and
+ * color-scheme picks the side: the system setting by default, or the reader's
+ * pinned theme through html[data-theme]. The day's element, stamped as
+ * html[data-terrain], picks the ground and the five art inks; wood is the
+ * default when nothing is stamped. src/themes/ribbon/ribbonTheme.ts carries
+ * the same values for Astryx parts; change both together.
+ */
+:root {
+  color-scheme: light dark;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.375rem; --text-2xl: 1.75rem; --text-3xl: 2.25rem;
+  --text-display-s: 1.375rem; --text-display: 2.25rem; --text-section: 1.75rem; --text-title: 1.125rem; --text-lead: 1.0625rem;
+  --text-hero: clamp(2.75rem, 2.2rem + 2.4vw, 4rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 72rem; --gutter: 64px; --gap-columns: 32px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* ---- The system ---- */
+
+  /* The ground under everything, per day element (wood by default) */
+  --ground: light-dark(#F1F4EA, #04120C);
+  /* Words: ink on paper by day, warm white by night */
+  --text: light-dark(#16140F, #F3F1EA);
+  --text-muted: light-dark(rgba(22, 20, 15, 0.68), rgba(243, 241, 234, 0.72));
+  /* Hairlines, frosted glass over the art, and the reading sheet */
+  --line: light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.2));
+  --glass: light-dark(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08));
+  --glass-blur: 18px;
+  --sheet: light-dark(rgba(250, 249, 245, 0.88), rgba(12, 14, 12, 0.82));
+  --sheet-blur: 30px;
+
+  /* The five flowing inks the art draws with, per day element (wood by default).
+     Day inks are deeper: they multiply onto paper, where the pale night inks would vanish. */
+  --art-ink-1: light-dark(#0E6B45, #1F8A5B);
+  --art-ink-2: light-dark(#3FA36B, #7DDC9B);
+  --art-ink-3: light-dark(#8DBF4E, #E8F5C8);
+  --art-ink-4: light-dark(#1F8A5B, #3FC383);
+  --art-ink-5: light-dark(#B8860B, #D9B44A);
+
+  /* Each element as a glowing light: art inks for a chart's portrait, orbs and columns */
+  --glow-wood: #3FC383;
+  --glow-fire: #F2562A;
+  --glow-earth: #D69A2E;
+  --glow-earth-pale: #FFE08A;
+  --glow-metal: #C9D2E0;
+  --glow-water: #2F7BFF;
+
+  /* Hour marks: easy (round), yours (square), rough (a ring) */
+  --hour-easy: light-dark(#2E7D4F, #A8E6B8);
+  --hour-best: light-dark(#A3650F, #F3C98E);
+  --hour-rough: light-dark(#B3381C, #EFA38F);
+
+  /* Status, AA as text on every ground in both schemes */
+  --color-error: light-dark(#B3261E, #F2A59C);
+  --color-success: light-dark(#2E6B3F, #93C794);
+
+  /* The five elements as data hues, each AA as text on every ground in both schemes */
+  --element-wood: light-dark(#37683A, #93C794);
+  --element-fire: light-dark(#A7391E, #EE9373);
+  --element-earth: light-dark(#815B1F, #DBB879);
+  --element-metal: light-dark(#5A6169, #B0B8C1);
+  --element-water: light-dark(#1D5E85, #82B8DF);
+  --element-wood-fill: light-dark(#DCEBD9, #15261A);
+  --element-fire-fill: light-dark(#F6DDD3, #2C1712);
+  --element-earth-fill: light-dark(#F0E3C8, #2A2113);
+  --element-metal-fill: light-dark(#E3E6EA, #1A2029);
+  --element-water-fill: light-dark(#D5E6F1, #0F2232);
+  --signal-amber: light-dark(#8A5600, #E4B572);
+  --signal-amber-fill: light-dark(#F4E4C6, #2C210F);
+  --swatch-ring: rgb(128 128 128 / 0.5);
+
+  /* The seal: the one cinnabar mass, the same in both schemes */
+  --cinnabar: #BF3A2B;
+  --seal: var(--cinnabar);
+  --seal-paper: #F5F6F4;
+
+  /* Raised and sunk grounds, mixed from the ground so they follow the day */
+  --ground-raised: color-mix(in oklab, var(--text) 5%, var(--ground));
+  --ground-sunk: color-mix(in oklab, var(--text) 9%, var(--ground));
+
+  /* Depth stays faint: the art and the glass carry the layering */
+  --shadow-color: light-dark(rgb(22 20 15 / 0.14), rgb(0 0 0 / 0.5));
+  --edge-light: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.06));
+  --shadow-part: 0 1px 2px var(--shadow-color);
+  --shadow-panel: 0 18px 40px -24px var(--shadow-color);
+  --metal-hi: var(--ground-raised);
+  --metal-lo: var(--ground-sunk);
+
+  /* Geist for everything (layout.tsx loads it as --font-geist) */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --radius-card: 24px; --radius-part: 12px; --radius-pill: 999px; --rule-hair: 1px;
+  --radius-panel: 28px;
+  --tracking-display: -0.035em; --display-weight: 500;
+
+  /* ---- Older names, pointed at the system so every screen reads one world ---- */
+  --color-paper: var(--ground);
+  --color-paper-2: var(--ground-raised);
+  --color-paper-3: var(--ground-sunk);
+  --color-ink: var(--text);
+  --color-ink-2: color-mix(in oklab, var(--text) 86%, var(--ground));
+  --color-muted: var(--text-muted);
+  --color-rule: var(--line);
+  --color-rule-2: color-mix(in oklab, var(--line) 60%, transparent);
+  /* The lit thing is the words themselves: selection and the primary action take the text colour */
+  --color-accent: light-dark(#16140F, #F3F1EA);
+  --color-accent-soft: color-mix(in oklab, var(--text) 10%, var(--ground));
+  --color-accent-ink: var(--ground);
+  --color-focus: var(--text);
+  /* Today's former night band, now the ground and its hour marks */
+  --color-band: var(--ground);
+  --color-band-2: var(--ground-raised);
+  --color-band-ink: var(--text);
+  --color-band-muted: var(--text-muted);
+  --color-band-rule: var(--line);
+  --color-band-glow: var(--hour-best);
+  --color-band-easy: var(--hour-easy);
+  --color-band-rough: var(--hour-rough);
+  --color-band-water: var(--element-water);
+  --font-instrument: var(--font-geist);
+  --font-figtree: var(--font-geist);
+  --paper: var(--ground);
+  --ink: var(--text);
+  --anchor: var(--text);
+  --ink-soft: var(--text-muted);
+  --surface: var(--ground-raised);
+  --paper-raised: var(--ground-raised);
+  --hairline: var(--line);
+  --shadow-card: none;
+  --shadow-hero: var(--shadow-panel);
+  --shadow-node: var(--shadow-part);
+  --shadow-nav: none;
+  --radius-hero: var(--radius-panel);
+  --radius-tile: 16px;
+  --radius-sheet: 32px;
+  --radius-field: 16px;
+  --tap-min: 44px;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* The day's element: ground and inks (values from the approved Drawn mockup) */
+:root[data-terrain="fire"] {
+  --ground: light-dark(#F8EEE7, #150605);
+  --art-ink-1: light-dark(#C2311A, #F2562A);
+  --art-ink-2: light-dark(#E0612C, #FFB86B);
+  --art-ink-3: light-dark(#EE9A3F, #FFE3C9);
+  --art-ink-4: light-dark(#8A1C0C, #C2311A);
+  --art-ink-5: light-dark(#B8860B, #D9B44A);
+}
+:root[data-terrain="earth"] {
+  --ground: light-dark(#F7F1E2, #120C04);
+  --art-ink-1: light-dark(#9C6A1C, #D69A2E);
+  --art-ink-2: light-dark(#C98A1E, #FFE08A);
+  --art-ink-3: light-dark(#DDA944, #FFF4D6);
+  --art-ink-4: light-dark(#6B4A12, #9C6A1C);
+  --art-ink-5: light-dark(#C2622A, #E8822E);
+}
+:root[data-terrain="metal"] {
+  --ground: light-dark(#F1F2F4, #0A0C10);
+  --art-ink-1: light-dark(#3E4A5E, #A9B6CC);
+  --art-ink-2: light-dark(#6E7A90, #E6EAF2);
+  --art-ink-3: light-dark(#9AA8BF, #FFFFFF);
+  --art-ink-4: light-dark(#262E3B, #6E7A90);
+  --art-ink-5: light-dark(#B8860B, #D9B44A);
+}
+:root[data-terrain="water"] {
+  --ground: light-dark(#ECF1F8, #030916);
+  --art-ink-1: light-dark(#1B4BB8, #2F7BFF);
+  --art-ink-2: light-dark(#2F7BFF, #7FD4FF);
+  --art-ink-3: light-dark(#4FA8DE, #DDF3FF);
+  --art-ink-4: light-dark(#0F3A8A, #1B4BB8);
+  --art-ink-5: light-dark(#B8860B, #D9B44A);
+}
+
+@media (max-width: 60rem) { :root { --gutter: 24px; } }
+@media (max-width: 40rem) { :root { --gutter: 20px; --gap-columns: 16px; } }

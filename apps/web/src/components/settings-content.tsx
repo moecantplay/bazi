@@ -14,7 +14,6 @@ import { formatLong, readingZoneOf } from "@daymaster/presentation";
 import { Button } from "@/components/button";
 import { InstallHint } from "@/components/install-hint";
 import { SegmentedControl } from "@/components/segmented-control";
-import { SettingsLookSection } from "@/components/settings-look-section";
 import { SettingsUsageCounts } from "@/components/settings-usage-counts";
 import { Toggle } from "@/components/toggle";
 import { track } from "@/lib/analytics";
@@ -104,54 +103,54 @@ export function SettingsContent({ profile }: Props) {
       : `Days are read in ${readingZone}, your device's clock. Your chart stays fixed to ${birth.city.tz}, where you were born.`;
 
   return (
-    <div className="flex flex-col gap-8">
-      <section>
+    <div className="flex flex-col gap-12">
+      <section className="flex flex-col gap-3">
         <h2 className="kicker">Appearance</h2>
-        <div className="mt-3">
-          <SegmentedControl
-            options={APPEARANCE_OPTIONS}
-            value={theme}
-            onChange={chooseTheme}
-            ariaLabel="Appearance"
-          />
-        </div>
-        <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
+        <SegmentedControl
+          options={APPEARANCE_OPTIONS}
+          value={theme}
+          onChange={chooseTheme}
+          ariaLabel="Appearance"
+        />
+        <p className="text-[13px] leading-relaxed text-ink-soft">
           System follows your device. Light and dark stay put.
         </p>
       </section>
 
-      <SettingsLookSection profile={profile} />
-
       <InstallHint />
 
-      <section>
+      <section className="flex flex-col gap-3">
         <h2 className="kicker">Your data</h2>
-        <p className="mt-3 text-[15px] text-ink">{birthSummary}</p>
-        <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">
-          Your chart lives only on this device. Download a backup to keep it safe or move it
-          somewhere new.
-        </p>
-        <p data-reading-zone className="mt-1 text-[13px] leading-relaxed text-ink-soft">
-          {readingZoneNote}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-3">
-          <Button variant="quiet" onClick={() => router.push("/settings/edit")}>
-            Edit birth details
-          </Button>
-          <Button variant="quiet" onClick={downloadBackup}>
-            Download my data
-          </Button>
+        <div className="stack">
+          <div className="flex flex-col gap-1.5 py-4">
+            <p className="text-[17px] font-medium text-ink">{birthSummary}</p>
+            <p className="text-[13px] leading-relaxed text-ink-soft">
+              Your chart lives only on this device. Download a backup to keep it safe or move it
+              somewhere new.
+            </p>
+            <p data-reading-zone className="text-[13px] leading-relaxed text-ink-soft">
+              {readingZoneNote}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-3">
+              <Button variant="secondary" onClick={() => router.push("/settings/edit")}>
+                Edit birth details
+              </Button>
+              <Button variant="secondary" onClick={downloadBackup}>
+                Download my data
+              </Button>
+            </div>
+          </div>
+          <SettingsUsageCounts />
         </div>
-        <SettingsUsageCounts />
       </section>
 
-      <section>
+      <section className="flex flex-col gap-3">
         <h2 className="kicker">How your chart is counted</h2>
-        <div className="stack mt-3">
+        <div className="stack">
           {rows.map((row) => (
-            <div key={row.label} className="flex items-start justify-between gap-4 px-5 py-4">
+            <div key={row.label} className="flex items-start justify-between gap-4 py-4">
               <div className="flex-1">
-                <p className="text-[15px] text-ink">{row.label}</p>
+                <p className="text-[16px] font-medium text-ink">{row.label}</p>
                 <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">{row.explanation}</p>
               </div>
               <Toggle checked={row.checked} onChange={row.onChange} label={row.label} />
@@ -160,19 +159,19 @@ export function SettingsContent({ profile }: Props) {
         </div>
       </section>
 
-      <section>
+      <section className="flex flex-col gap-3">
         <h2 className="kicker">About your readings</h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink">{DISCLAIMER}</p>
+        <p className="text-[15px] leading-relaxed text-ink">{DISCLAIMER}</p>
       </section>
 
-      <section>
+      <section className="border-t border-line pt-6">
         {confirmingDelete ? (
-          <div className="flex flex-col gap-3">
-            <p className="text-[15px] text-ink">
+          <div className="panel flex flex-col gap-4 p-5">
+            <p className="text-[15px] leading-relaxed text-ink">
               This erases your chart, your saved people, your day notes, and every preference
               from this device. It can&rsquo;t be undone.
             </p>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <Button variant="destructive" onClick={handleDelete}>
                 Delete my data
               </Button>

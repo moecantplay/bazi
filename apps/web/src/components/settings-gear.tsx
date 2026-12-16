@@ -1,7 +1,6 @@
 /**
  * The header control that opens Settings from every tab screen (Settings has
- * no tab of its own). Tune sliders, not a spoked gear: a gear in this stroke
- * style reads as a second sun beside the Today tab.
+ * no tab of its own): two quiet rings in the text colour, a 44px target.
  */
 
 import Link from "next/link";
@@ -12,12 +11,10 @@ interface Props {
 
 export function SettingsGear({ className = "" }: Props) {
   return (
-    <Link href="/settings/" aria-label="Settings" className={`tap-target flex items-center justify-center rounded-full text-ink ${className}`}>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
-        <path d="M3 7h8M15 7h6M3 12h4M11 12h10M3 17h10M17 17h4" />
-        <circle cx="13" cy="7" r="2" />
-        <circle cx="9" cy="12" r="2" />
-        <circle cx="15" cy="17" r="2" />
+    <Link href="/settings/" aria-label="Settings" className={`flex h-11 w-11 flex-none items-center justify-center rounded-full text-ink ${className}`}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden>
+        <circle cx="12" cy="12" r="3" />
+        <circle cx="12" cy="12" r="8.5" />
       </svg>
     </Link>
   );

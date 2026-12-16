@@ -33,14 +33,14 @@ export function TodayDateNotes({ screen }: Props) {
     return null;
   }
   return (
-    <div className="flex flex-wrap items-center gap-x-4">
+    <div className="today-date-notes">
       {screen.offset !== 0 && (
-        <button type="button" onClick={screen.backToToday} className="tap-target text-[12px] text-ink-soft hover:text-ink">
+        <button type="button" onClick={screen.backToToday} className="today-pill today-back">
           Back to today
         </button>
       )}
       {screen.model.dateRange.atBoundary && (
-        <p className="text-[12px] text-ink-soft">Readings reach 30 days out from today.</p>
+        <p className="today-pill caption">Readings reach 30 days out from today.</p>
       )}
     </div>
   );

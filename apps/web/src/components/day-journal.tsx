@@ -61,7 +61,7 @@ export function DayJournal({ dateISO, isToday }: Props) {
   return (
     <section data-day-journal className="flex flex-col gap-3">
       <p className="kicker">{isToday ? "How is it landing?" : "How did it land?"}</p>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Mark this day's reading">
+      <div className="flex gap-2.5" role="group" aria-label="Mark this day's reading">
         {MARKS.map((option) => {
           const selected = option.value === mark;
           return (
@@ -70,9 +70,7 @@ export function DayJournal({ dateISO, isToday }: Props) {
               type="button"
               aria-pressed={selected}
               onClick={() => choose(option.value)}
-              className={`min-h-[44px] rounded-full px-5 font-mono text-[12px] font-bold uppercase tracking-wide transition-transform duration-100 active:translate-y-px ${
-                selected ? "bg-anchor text-paper" : "bg-surface text-ink border-ink-tint"
-              }`}
+              className={`btn flex-1 ${selected ? "btn-primary" : ""}`}
             >
               {option.label}
             </button>

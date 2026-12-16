@@ -25,6 +25,7 @@ import {
 import { Button } from "@/components/button";
 import { ActivityPicker } from "@/components/dates/activity-picker";
 import { DateResults } from "@/components/dates/date-results";
+import { ChoicePill } from "@/components/plain/choice-pill";
 import { loadActivePersonId, loadPeople } from "@/lib/store";
 import type { StoredProfile } from "@/lib/store-types";
 
@@ -93,76 +94,82 @@ export function DateFinder({ profile }: Props) {
   const verdictSeedBase = dateFinderVerdictSeedBase(profile, activity, person?.id ?? null);
 
   return (
-    <div className="flex flex-col gap-8">
-      <p className="text-[14px] leading-relaxed text-ink-soft">
-        Pick what you&rsquo;re planning and a window to look in. Days are ranked for your chart
-        {people.length > 0 ? ", and anyone you add" : ""} — best first.
-      </p>
-
-      <ActivityPicker value={activity} onChange={setActivity} />
-
-      <fieldset className="flex flex-col gap-3">
-        <legend className="kicker">Between</legend>
-        <div className="flex items-end gap-3">
-          <label className="flex flex-1 flex-col gap-1">
-            <span className="field-label">From</span>
-            <input
-              type="date"
-              value={start}
-              min={MIN_DATE}
-              max={MAX_DATE}
-              onChange={(event) => setStart(event.target.value)}
-              className={dateFieldClass}
-            />
-          </label>
-          <label className="flex flex-1 flex-col gap-1">
-            <span className="field-label">To</span>
-            <input
-              type="date"
-              value={end}
-              min={start}
-              max={MAX_DATE}
-              onChange={(event) => setEnd(event.target.value)}
-              className={dateFieldClass}
-            />
-          </label>
-        </div>
-        <p className="text-[11px] text-ink-soft">A search covers up to one year.</p>
-      </fieldset>
-
-      {people.length > 0 && (
-        <fieldset className="flex flex-col gap-3">
-          <legend className="kicker">Reading for</legend>
-          <div className="flex flex-wrap gap-2">
-            <PersonChoice
-              label="Just me"
-              active={personId === JUST_ME}
-              onClick={() => setPersonId(JUST_ME)}
-            />
-            {people.map((candidate) => (
-              <PersonChoice
-                key={candidate.id}
-                label={candidate.name}
-                active={personId === candidate.id}
-                onClick={() => setPersonId(candidate.id)}
-              />
-            ))}
-          </div>
-        </fieldset>
-      )}
-
-      <Button onClick={run}>Find days</Button>
-
-      {error && (
-        <p role="alert" className="text-[13px] text-ink">
-          {error}
+    <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-5">
+        <p className="text-[16px] leading-relaxed text-ink-soft">
+          Pick what you&rsquo;re planning and a window to look in. Days are ranked for your chart
+          {people.length > 0 ? ", and anyone you add" : ""} — best first.
         </p>
-      )}
+
+        {/* The question, held together on one frosted panel; raised so the open activity list paints over the results. */}
+        <div className="panel relative z-10 flex flex-col gap-6 p-5">
+          <ActivityPicker value={activity} onChange={setActivity} />
+
+          <fieldset className="flex flex-col gap-3">
+            <legend className="kicker mb-3">Between</legend>
+            <div className="flex items-end gap-3">
+              <label className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <span className="text-[13px] font-medium text-ink-soft">From</span>
+                <input
+                  type="date"
+                  value={start}
+                  min={MIN_DATE}
+                  max={MAX_DATE}
+                  onChange={(event) => setStart(event.target.value)}
+                  className={dateFieldClass}
+                />
+              </label>
+              <label className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <span className="text-[13px] font-medium text-ink-soft">To</span>
+                <input
+                  type="date"
+                  value={end}
+                  min={start}
+                  max={MAX_DATE}
+                  onChange={(event) => setEnd(event.target.value)}
+                  className={dateFieldClass}
+                />
+              </label>
+            </div>
+            <p className="text-[12px] text-ink-soft">A search covers up to one year.</p>
+          </fieldset>
+
+          {people.length > 0 && (
+            <fieldset className="flex flex-col">
+              <legend className="kicker mb-3">Reading for</legend>
+              <div className="flex flex-wrap gap-2">
+                <ChoicePill selected={personId === JUST_ME} onClick={() => setPersonId(JUST_ME)}>
+                  Just me
+                </ChoicePill>
+                {people.map((candidate) => (
+                  <ChoicePill
+                    key={candidate.id}
+                    selected={personId === candidate.id}
+                    onClick={() => setPersonId(candidate.id)}
+                  >
+                    {candidate.name}
+                  </ChoicePill>
+                ))}
+              </div>
+            </fieldset>
+          )}
+
+          <Button className="w-full" onClick={run}>
+            Find days
+          </Button>
+
+          {error && (
+            <p role="alert" className="text-[14px] text-ink">
+              {error}
+            </p>
+          )}
+        </div>
+      </div>
 
       {search && (
-        <section className="flex flex-col gap-3">
-          <h2 className="kicker">Best days</h2>
-          {search.clampedNote && <p className="text-[12px] text-ink-soft">{search.clampedNote}</p>}
+        <section className="flex flex-col gap-4">
+          <h2 className="text-[1.75rem] font-medium leading-[1.08] tracking-[-0.03em] text-ink">Best days</h2>
+          {search.clampedNote && <p className="text-[13px] text-ink-soft">{search.clampedNote}</p>}
           <DateResults
             candidates={search.candidates}
             chartLabels={chartLabels}
@@ -171,28 +178,5 @@ export function DateFinder({ profile }: Props) {
         </section>
       )}
     </div>
-  );
-}
-
-function PersonChoice({
-  label,
-  active,
-  onClick
-}: {
-  label: string;
-  active: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`rounded-full px-3.5 py-1.5 text-[13px] ${
-        active ? "bg-ink text-paper" : "bg-ink-tint text-ink hover:opacity-80"
-      }`}
-    >
-      {label}
-    </button>
   );
 }

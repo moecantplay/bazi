@@ -3,8 +3,8 @@
  * when a screen throws while rendering — usually a damaged stored profile the
  * engine can't read. Every gated screen reads the same profile, so the reader
  * may not be able to reach Settings: this screen carries Settings' two data
- * actions itself. Base tokens and Button only, so every look and theme
- * restyles it without a look-specific composition (M19.8-01).
+ * actions itself (M19.8-01). Drawn like a first screen: the wordmark at the
+ * top, the words and actions anchored at the foot over the calm ink.
  */
 
 "use client";
@@ -12,6 +12,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/button";
+import { InkBackdrop } from "@/components/ink/ink-backdrop";
 import { track } from "@/lib/analytics";
 import { downloadBackup, serializeBackup } from "@/lib/backup";
 import { deleteAllData } from "@/lib/store";
@@ -48,10 +49,12 @@ export function RecoveryScreen({ onRetry, errorName }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-paper">
-      <main className="mx-auto flex min-h-screen w-full max-w-app flex-col px-5 pb-10 pt-16">
-        <h1 className="font-display text-3xl text-ink">This screen didn&rsquo;t open</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
+    <div className="relative min-h-screen">
+      <InkBackdrop seed="screen:recovery" variant="calm" region={0.5} />
+      <main className="relative z-[1] mx-auto flex min-h-screen w-full max-w-app flex-col justify-end px-5 pb-10 pt-16">
+        <p className="text-[14px] font-semibold text-ink">Daymaster</p>
+        <h1 className="screen-title mt-auto pt-16">This screen didn&rsquo;t open</h1>
+        <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">
           Something in the saved data or the app stopped it. Your chart is still on this device.
         </p>
 
@@ -66,9 +69,9 @@ export function RecoveryScreen({ onRetry, errorName }: Props) {
           )}
         </div>
 
-        <section className="mt-12">
+        <section className="mt-10 border-t border-line pt-6">
           {confirmingStartOver ? (
-            <div className="flex flex-col gap-3">
+            <div className="panel flex flex-col gap-4 p-5">
               <p className="text-[15px] leading-relaxed text-ink">
                 This erases your chart, your saved people, your day notes, and every preference
                 from this device. It can&rsquo;t be undone.
@@ -83,7 +86,7 @@ export function RecoveryScreen({ onRetry, errorName }: Props) {
               </div>
             </div>
           ) : (
-            <Button variant="destructive" onClick={() => setConfirmingStartOver(true)}>
+            <Button variant="quiet" className="-ml-3" onClick={() => setConfirmingStartOver(true)}>
               Start over
             </Button>
           )}

@@ -1,6 +1,6 @@
 /**
  * The "What the marks mean" link: opens the sheet for the marks drawn right
- * above it. Each look's week passes its own topic, as does Explorer's route
+ * above it: the week strip and Today's horizon each pass their own topic
  * (M24-15), so a sheet never describes marks the reader can't see.
  */
 
@@ -26,9 +26,9 @@ export function MarksLegendLink({ topic }: Props) {
         type="button"
         data-marks-legend={topic}
         onClick={() => setOpen(true)}
-        className="tap-target mx-auto block px-3 py-2 text-[12px] text-ink-soft hover:text-ink active:text-ink"
+        className="tap-target block w-fit text-[13px] font-medium text-ink-soft underline decoration-[color:var(--line)] underline-offset-4 hover:text-ink active:text-ink"
       >
-        What the marks mean &rsaquo;
+        What the marks mean
       </button>
       {open && <GlossarySheet entry={entry} onClose={() => setOpen(false)} />}
     </>

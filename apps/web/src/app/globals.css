@@ -1,138 +1,217 @@
-@import "./tokens.generated.css";
-@import "./looks.css";
+/* Hallmark · shape: app screen · genre: atmospheric · custom direction: Drawn (owner-approved 2026-12-16, "each day draws itself") · redesign: full
+ * nav: the app's own shell, quiet text tabs in a frosted bar at the foot of every screen · signature: generative ink in the day's element, seeded by the date, behind every screen · states: loading, empty, error, full · schemes: night (dark) and day (light), five grounds and ink sets keyed by the day's element
+ * axes: art-led/geometric-sans (Geist)/chromatic by element · posture: committed · contrast: token pairs measured (text, muted text and element hues at least 4.5:1 on every ground in both schemes); rendered screens to be measured in Phase 3 · v2.0.0 */
+/* Hallmark · waive 24b · .tap-target pads a 16px text row by 14px each side · the quiet date, legend and backup links need a 44px hit target without growing the row they sit in */
+/* Hallmark · waive 38iii · the emphasised run comes from the reading's HeadlineRun data, placed once in Today's headline · it takes the best-hour light, the same mark the hour pills use */
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "./tokens.css";
+@import "./base.css" layer(tw-preflight);
+@import "./today.css";
+@import "./today-hours.css";
+@import "./topic.css";
 
-@tailwind base;
+@layer tw-preflight {
+  @tailwind base;
+}
 @tailwind components;
 @tailwind utilities;
 
-/*
- * Design tokens (DESIGN.md v4, Trail). Cinnabar is reserved for the seal
- * only; it is intentionally never applied to buttons, links, or accents
- * anywhere else. --seal-paper is the seal's carved interior: paper-white in
- * BOTH themes AND all five terrains, because the seal is stamped paper, not
- * themed UI. The rest of the palette (--paper, --ink, --ink-soft, --surface,
- * --paper-raised, --hairline, the --element-* hues, --anchor, --signal-amber,
- * the --shadow-* set) is generated — see tokens.generated.css and
- * scripts/generate-tokens.mjs.
- */
-:root {
-  /* Tells the browser to render native controls (date/time picker
-     indicators, selects, scrollbars) in the matching scheme — CSS variables
-     alone cannot recolor them. Terrain never affects this, only theme. */
-  color-scheme: light;
-  --seal-paper: #f5f6f4;
-  /* The seal's one fixed hue, unchanged since 2026-07-07 and independent of
-     theme/terrain (like --seal-paper) — this custom property was referenced
-     by tailwind.config.ts's `cinnabar` color and seal.tsx/glossary-sheet.tsx
-     but never actually defined by the Trail token generator (tokens.mjs only
-     emits ground/data hues), so the seal silently rendered as unstyled black.
-     Found during Phase 8 verification; fixed here since apps/web-next is this
-     phase's scope — apps/web carries the same gap, flagged separately. */
-  --cinnabar: #bf3a2b;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-  }
-}
-
 html {
-  background-color: var(--paper);
+  background-color: var(--ground);
 }
 
 body {
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: var(--ground);
+  color: var(--text);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Visible keyboard focus everywhere (DESIGN.md floor). */
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
 /* Headings focused programmatically (step changes, for screen readers) are
-   not interactive — no ring. Interactive elements keep the floor above. */
+   not interactive: no ring. */
 [tabindex="-1"]:focus-visible {
   outline: none;
 }
 
-/*
- * Type-ladder and surface primitives (DESIGN.md §Type ladder, §Surfaces).
- * Components compose these instead of restating the raw utilities so the
- * ladder stays a ladder — every text node is one of the four registers.
- */
+/* ---- The ink art (components/ink) ---- */
+
+/* Fixed behind the whole screen at the large viewport height, so a phone's
+   collapsing URL bar never resizes (and so never redraws) it. */
+.ink-backdrop {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+}
+.ink-canvas {
+  display: block;
+}
+/* Calm art sits far back: at this strength the densest trail a pixel can
+   settle at still leaves body and muted text above 4.5:1 in both schemes
+   (worked from the fade and stroke alphas; measure rendered screens too). */
+.ink-canvas[data-ink-variant="calm"] {
+  opacity: 0.3;
+}
+
 @layer components {
-  /* Section opener (DESIGN.md v4 §Type): Space Mono, uppercase, a 16×2px
-     rule before the text — the wayfinding kicker that makes the screen read
-     as a map. */
+  /* Screen titles: Geist, large and tight. */
+  .screen-title {
+    max-width: 18ch;
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: var(--tracking-display);
+    color: var(--text);
+  }
+  @media (min-width: 64rem) {
+    .screen-title {
+      font-size: 3rem;
+    }
+  }
+
+  /* Section opener: the body face a step smaller, sentence case, muted. */
   .kicker {
-    @apply flex items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[.17em] text-ink-soft;
-  }
-  .kicker::before {
-    content: "";
-    display: block;
-    width: 16px;
-    height: 2px;
-    flex: none;
-    background: var(--ink-soft);
+    @apply flex items-center gap-2 text-[13px] font-medium leading-snug text-ink-soft;
   }
 
-  /* Display register: Bricolage Grotesque 800, carried by font-display.
-     Explicit font-weight utilities on the same element still win. */
+  /* Display register: Geist at 500, tightly set. */
   .font-display {
-    font-weight: 800;
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    letter-spacing: var(--tracking-display);
   }
 
-  /* Caption register: fact tags, pinyin, meta rows, citations. Space Mono —
-     citations read as map annotations, not body text. */
+  /* Caption register: fact tags, meta rows, citations. */
   .caption {
-    @apply font-mono text-[11px] font-bold uppercase leading-snug tracking-wide text-ink-soft;
+    @apply text-[13px] font-medium leading-snug text-ink-soft;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Form field label (DESIGN.md v4 §Components: "Space Mono uppercase label
-     above"). Sits directly above a .field-input inside a gap-spaced label. */
+  /* Form field label, directly above a .field-input. */
   .field-label {
-    @apply block font-mono text-[10px] font-bold uppercase tracking-[.15em] text-ink-soft;
+    @apply block text-sm font-medium text-ink;
   }
 
-  /* Quiet tap targets (caption rows, arrow links): the visual row stays
-     small, the target grows to ≥44px via padding pulled back by margin
-     (WCAG 2.5.8). Pressed state stands in for hover on touch. */
+  /* Quiet tap targets: the visual row stays small, the target grows to 44px. */
   .tap-target {
     @apply relative;
     padding-block: 14px;
     margin-block: -14px;
   }
   .tap-target:active {
-    color: var(--ink);
+    color: var(--text);
   }
 
-  /* A 30-34% ink tint as a border color — theme-proof, since --ink is a raw
-     hex custom property (no <alpha-value> plumbing for Tailwind's /34).
-     Shared by buttons, fields, and the segmented control. */
+  /* Frosted glass: anything that sits over the art. */
+  .glass {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+
+  /* The reading sheet: denser frost for long text over the art. */
+  .sheet-surface {
+    border: var(--rule-hair) solid var(--line);
+    border-radius: var(--radius-sheet);
+    background: var(--sheet);
+    -webkit-backdrop-filter: blur(var(--sheet-blur));
+    backdrop-filter: blur(var(--sheet-blur));
+  }
+
+  /* A fade from clear to the ground, laid over art where words begin. */
+  .ink-scrim {
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, var(--ground) 70%);
+  }
+
+  /* A frosted panel on a hairline: the one container recipe. */
+  .panel {
+    @apply glass;
+    border: var(--rule-hair) solid var(--line);
+    border-radius: var(--radius-card);
+  }
+
+  /* Standalone content cards: the frosted panel. */
+  .card {
+    @apply panel;
+  }
+
+  /* Pills: hairline-bordered, frosted, the text colour as ink. */
+  .btn {
+    @apply glass inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-medium;
+    min-height: 48px;
+    border: var(--rule-hair) solid var(--line);
+    color: var(--text);
+    transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+  }
+  .btn:hover {
+    border-color: color-mix(in oklab, var(--text) 45%, transparent);
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    border-color: var(--line);
+    background: transparent;
+    color: var(--text-muted);
+    transform: none;
+  }
+  /* The screen's one action: a solid pill, the text colour as fill. */
+  .btn-primary {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--ground);
+  }
+  .btn-primary:hover {
+    border-color: var(--text);
+    background: color-mix(in oklab, var(--text) 86%, var(--ground));
+  }
+  .btn-primary:disabled {
+    border-color: var(--line);
+    background: var(--ground-sunk);
+    color: var(--text-muted);
+  }
+  .btn-quiet {
+    @apply px-3;
+    border-color: transparent;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--text-muted);
+  }
+  .btn-quiet:hover {
+    border-color: transparent;
+    color: var(--text);
+  }
+
+  /* A hairline control border, shared by fields and pickers. */
   .border-ink-tint {
-    border: 1.5px solid color-mix(in srgb, var(--ink) 32%, transparent);
+    border: var(--rule-hair) solid color-mix(in oklab, var(--text) 22%, transparent);
   }
 
-  /* Form fields share one spec (DESIGN.md v4 §Components). appearance-none
-     matters on iOS Safari: with the native appearance, date/time fields size
-     to the built-in control (ignoring width/height) and center their value. */
+  /* Form fields: a frosted bed on a hairline. appearance-none matters on iOS
+     Safari, where native date/time fields otherwise size to the built-in control. */
   .field-input {
-    @apply border-ink-tint w-full appearance-none rounded-field bg-surface px-4 py-3 text-base text-ink;
-    min-height: 52px;
+    @apply border-ink-tint glass w-full appearance-none rounded-field px-4 py-3 text-[17px] text-ink;
+    min-height: 56px;
+    transition: border-color var(--dur-micro) var(--ease-out);
+  }
+  .field-input:hover {
+    border-color: color-mix(in oklab, var(--text) 45%, transparent);
   }
   .field-input:focus {
-    outline: 2px solid var(--ink);
+    outline: 2px solid var(--color-focus);
     outline-offset: 1px;
   }
   .field-input::-webkit-date-and-time-value {
@@ -141,10 +220,8 @@ body {
     margin: 0;
   }
 
-  /* iOS Safari renders an EMPTY date/time field as a fully blank box (every
-     other browser shows a dd/mm/yyyy-style template), so PickerField overlays
-     this hint. Only iOS gets it — -webkit-touch-callout exists only there —
-     because elsewhere the hint would double up with the template text. */
+  /* iOS Safari renders an empty date/time field as a blank box, so
+     PickerField overlays this hint there only. */
   .picker-field-hint {
     display: none;
   }
@@ -155,210 +232,79 @@ body {
     }
   }
 
-  /* Standalone content cards (DESIGN.md v4 §Shape): fill + a soft shadow,
-     borderless in both themes — dark elevates by a deeper shadow and the
-     fill, still no borders. */
-  .card {
-    @apply rounded-card bg-surface shadow-card;
-  }
-
-  /* The first-week note (M24-10, DESIGN.md §Shared surfaces): sunk into the
-     page rather than raised like the cards below it, with a tail pointing down
-     at them and a dot for each day of the week. Built from tokens only, so it
-     follows both themes and every terrain. */
+  /* The first-week note: a frosted panel, a dot for each day. */
   .first-week-note {
-    @apply relative mb-1.5 flex flex-col gap-1 rounded-card p-4;
-    background-color: color-mix(in srgb, var(--ink) 7%, var(--paper));
-  }
-  .first-week-note::after {
-    content: "";
-    position: absolute;
-    left: 30px;
-    bottom: -9px;
-    width: 18px;
-    height: 18px;
-    border-radius: 3px;
-    transform: rotate(45deg);
-    background-color: inherit;
-  }
-  /* The kicker's usual ink-soft measures 4.07:1 on this tint in light themes;
-     a step toward ink clears AA everywhere (design-system check, M24-10). */
-  .first-week-note .kicker {
-    color: color-mix(in srgb, var(--ink-soft) 60%, var(--ink));
-  }
-  .first-week-note .kicker::before {
-    background: currentColor;
+    @apply panel relative mb-1.5 flex flex-col gap-1 p-4;
   }
   .first-week-dots {
     @apply ml-auto flex flex-none gap-[5px];
   }
   .first-week-dots > span {
     @apply h-[7px] w-[7px] rounded-full;
-    background-color: color-mix(in srgb, var(--ink) 18%, transparent);
+    background-color: var(--line);
   }
   .first-week-dots > .is-reached {
-    background-color: var(--ink);
+    background-color: var(--text);
   }
 
-  /* Segment stacks (settings rows, saved people): flat,
-     borderless, 2px gaps — Trail is quieter here than on Today (round 5's
-     own audit: the rail motif doesn't belong on a settings list). */
+  /* Row stacks (settings rows, saved people): hairline-divided rows. */
   .stack {
-    @apply flex flex-col gap-0.5;
+    @apply flex flex-col;
+    border-block: var(--rule-hair) solid var(--line);
   }
-  .stack > * {
-    @apply rounded-lg bg-surface;
-  }
-  .stack > *:first-child {
-    @apply rounded-t-card;
-  }
-  .stack > *:last-child {
-    @apply rounded-b-card;
+  .stack > * + * {
+    border-top: var(--rule-hair) solid var(--line);
   }
 
-  /* A 10% ink tint over whatever sits beneath — theme-proof fill for chips
-     and empty meter cells. */
+  /* A quiet fill for chips, handles and empty meter cells. */
   .bg-ink-tint {
-    background-color: color-mix(in srgb, var(--ink) 10%, transparent);
+    background-color: color-mix(in oklab, var(--text) 10%, transparent);
   }
 
-  /* A 12% ink-soft tint — used wherever an ink-soft LABEL sits on top of the
-     tint (segmented-control track). Deliberately ink-soft, not ink: an ink
-     tint strong enough to read as a track darkens the ground enough to pull
-     an ink-soft label below 4.5:1 (measured 3.06:1 in the design-system
-     prototype at 18%). Lighter track, inkier label — see DESIGN.md v4
-     §Components "Segmented control". */
-  .bg-mut-tint {
-    background-color: color-mix(in srgb, var(--ink-soft) 12%, transparent);
-  }
-
-  /* Label chips: the ink tint as a pill, no border. */
+  /* Label chips. */
   .chip {
-    @apply bg-ink-tint inline-flex items-baseline gap-1.5 rounded-full px-3 py-1;
+    @apply glass inline-flex items-baseline gap-1.5 rounded-full px-3 py-1;
+    border: var(--rule-hair) solid var(--line);
   }
 
-  /* Disabled primary buttons recede via a card/paper fill mix, muted text —
-     "unpressable, not broken" (DESIGN.md v4 §Components). Deliberately not an
-     ink tint: an ink-tinted fill pulls the ink-soft label's contrast down
-     with it the same way the segmented-control track does above. Here rather
-     than a Tailwind variant because color-mix has no /alpha utility to hang
-     disabled: on. */
-  .btn-primary-disabled:disabled {
-    background-color: color-mix(in srgb, var(--surface) 55%, var(--paper));
-    color: var(--ink-soft);
-    border-color: color-mix(in srgb, var(--hairline) 60%, transparent);
+  /* The navigation: quiet text tabs in a frosted bar at the foot of the screen. */
+  .nav-dock {
+    @apply flex items-stretch justify-center gap-6;
+    border-top: var(--rule-hair) solid var(--line);
+    background: color-mix(in oklab, var(--ground) 84%, transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
   }
-
-  /* ScrollCarousel (Cycles' decade/year/month pickers): a snap-scroll strip
-     whose edges fade to transparent instead of hard-clipping, so a partial
-     neighbor card reads as "more to scroll" rather than broken. The x/y
-     split only changes scroll axis and mask direction; item selection/dim
-     styling is shared in .scroll-carousel-item. */
-  .scroll-carousel-x {
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  .nav-dock-tab {
+    @apply flex items-center justify-center px-2 text-[13px] font-medium text-ink-soft;
+    min-height: 48px;
+    min-width: 48px;
+    transition: color var(--dur-micro) var(--ease-out);
   }
-  .scroll-carousel-y {
-    scroll-snap-type: y proximity;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0, #000 22px, #000 calc(100% - 22px), transparent 100%);
+  .nav-dock-tab:hover {
+    color: var(--text);
   }
-  .scroll-carousel-x::-webkit-scrollbar,
-  .scroll-carousel-y::-webkit-scrollbar {
-    display: none;
+  .nav-dock-tab > span {
+    padding-block: var(--space-3xs);
+    border-bottom: var(--rule-hair) solid transparent;
   }
-  .scroll-carousel-item {
-    scroll-snap-align: center;
-    transition: opacity 180ms ease;
+  .nav-dock-tab[aria-current="page"] {
+    color: var(--text);
   }
-  .scroll-carousel-item.is-active {
-    outline: 2px solid var(--ink);
-    outline-offset: -2px;
+  .nav-dock-tab[aria-current="page"] > span {
+    border-bottom-color: currentColor;
   }
 }
 
-/*
- * Chart-reveal motion. The seal stamps in, then pillar columns fade up in a
- * 60ms stagger. Everything is gated behind prefers-reduced-motion so that
- * reduced-motion users get an instant, static render.
- */
+/* Sheets slide up, and selections settle with a gentle overshoot.
+   Transform/opacity only; nothing moves under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .seal-stamp {
-    animation: seal-stamp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .pillar-rise {
-    animation: pillar-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .fade-in {
-    animation: fade-in 120ms ease-out both;
-  }
-
-  /* Sheets slide up, and selections settle with a gentle overshoot.
-     Transform/opacity only. */
   .sheet-in {
-    animation: sheet-in 240ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation: sheet-in var(--dur-long) var(--ease-out) both;
   }
 
   .spring-in {
-    animation: spring-in 200ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-
-  /* Pillar columns fade up in a 60ms stagger once the seal has stamped in. */
-  .reveal-columns > * {
-    animation: pillar-rise 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .reveal-columns > *:nth-child(1) {
-    animation-delay: 300ms;
-  }
-  .reveal-columns > *:nth-child(2) {
-    animation-delay: 360ms;
-  }
-  .reveal-columns > *:nth-child(3) {
-    animation-delay: 420ms;
-  }
-  .reveal-columns > *:nth-child(4) {
-    animation-delay: 480ms;
-  }
-}
-
-@keyframes seal-stamp {
-  0% {
-    opacity: 0;
-    transform: scale(1.15);
-    filter: drop-shadow(0 0 0 rgba(24, 28, 34, 0));
-  }
-  70% {
-    filter: drop-shadow(0 4px 8px rgba(24, 28, 34, 0.18));
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    filter: drop-shadow(0 0 0 rgba(24, 28, 34, 0));
-  }
-}
-
-@keyframes pillar-rise {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
+    animation: spring-in var(--dur-short) var(--ease-out) both;
   }
 }
 
@@ -376,7 +322,7 @@ body {
 @keyframes spring-in {
   0% {
     opacity: 0;
-    transform: scale(0.92);
+    transform: scale(0.97);
   }
   100% {
     opacity: 1;

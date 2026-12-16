@@ -1,5 +1,5 @@
 /**
- * What the day suits (VOICE.md rule 12, M20-21 R6), the same in every look: a
+ * What the day suits (VOICE.md rule 12, M20-21 R6): a
  * plain heading for the day type, Favors and Watch chips, one reason for the
  * Watch group, and all ten activities behind a disclosure.
  */
@@ -11,6 +11,7 @@ import type { GuidanceChip } from "@daymaster/presentation";
 import { ActivityManifest, useActivityTerrain } from "@/components/activity-terrain";
 import { TokenText } from "@/components/token-text";
 import type { TodayScreen } from "@/components/today/use-today-screen";
+import { ChevronIcon } from "@/components/chevron-icon";
 
 interface Props {
   screen: TodayScreen;
@@ -40,11 +41,11 @@ export function TodaySuits({ screen }: Props) {
   const watch = suits.chips.filter((chip) => chip.leaning === "friction");
 
   return (
-    <section data-guidance className="suits">
-      <p className="kicker">What the day suits</p>
-      <h3 className="suits-heading">
+    <section data-guidance className="today-section suits">
+      <h3 className="suits-heading">What the day suits</h3>
+      <p className="suits-lead">
         <TokenText line={suits.heading} />
-      </h3>
+      </p>
       <ChipRow label="Favors" chips={favors} tone="favors" />
       <ChipRow label="Watch" chips={watch} tone="watch" />
       {suits.watchReason && (
@@ -54,9 +55,7 @@ export function TodaySuits({ screen }: Props) {
       )}
       <button type="button" aria-expanded={allOpen} onClick={() => setAllOpen((open) => !open)} className="look-disclosure">
         {allOpen ? "Hide the ten activities" : "All ten activities"}
-        <span aria-hidden className="look-disclosure-chevron">
-          &rsaquo;
-        </span>
+        <ChevronIcon className="look-disclosure-chevron" />
       </button>
       {allOpen && <ActivityManifest cells={cells} />}
     </section>

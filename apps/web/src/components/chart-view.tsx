@@ -1,9 +1,10 @@
 /**
  * The Chart screen, shallow to deep: seal, the day-master archetype (the
- * anchor a first-time reader needs), the four-pillar hero with per-stem ten
- * gods (stage/sound/star captions behind a detail toggle), the five-element
- * balance, favorable elements, then the structural interactions and stars as
- * collapsed sections. Prose comes from the content package; the UI adds only
+ * anchor a first-time reader needs) in large type, the four pillars as
+ * columns of element light with per-stem ten gods (stage/sound/star captions
+ * behind a detail toggle), the five elements as glowing orbs, favorable
+ * elements, then the structural interactions and stars as collapsed hairline
+ * rows. Prose comes from the content package; the UI adds only
  * headings and the data visualizations. Text renders through TokenText
  * (line.runs) — ReadingLine.runs is required as of M19 Phase 11.
  */
@@ -24,11 +25,12 @@ import { TokenText } from "@/components/token-text";
 import { plainText } from "@/lib/content-runs";
 import type { StoredProfile } from "@/lib/store-types";
 
+/** Section heads: Geist, large and tight. */
 function Heading({ children }: { children: string }) {
-  return <h2 className="kicker">{children}</h2>;
+  return <h2 className="text-[1.75rem] font-medium leading-tight tracking-[-0.03em] text-ink">{children}</h2>;
 }
 
-/** A collapsed-by-default section: the heading is the disclosure control. */
+/** A collapsed-by-default section on a hairline row: the heading is the disclosure control. */
 function CollapsibleSection({
   title,
   count,
@@ -39,19 +41,19 @@ function CollapsibleSection({
   children: ReactNode;
 }) {
   return (
-    <details className="group">
-      <summary className="flex cursor-pointer list-none items-center gap-2 [&::-webkit-details-marker]:hidden">
+    <details className="group border-y border-line">
+      <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden">
+        <h2 className="text-[17px] font-medium tracking-[-0.01em] text-ink">
+          {title} <span className="text-ink-soft">&middot; {count}</span>
+        </h2>
         <span
           aria-hidden
-          className="text-[11px] text-ink-soft transition-transform group-open:rotate-90"
+          className="text-[13px] text-ink-soft transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none"
         >
           &#9656;
         </span>
-        <h2 className="kicker">
-          {title} &middot; {count}
-        </h2>
       </summary>
-      <div className="mt-3 flex flex-col gap-2">{children}</div>
+      <div className="flex flex-col gap-2 pb-5">{children}</div>
     </details>
   );
 }
@@ -60,7 +62,7 @@ function Prose({ section }: { section: ReadingSection }) {
   return (
     <div className="flex flex-col gap-3">
       {section.lines.map((line, index) => (
-        <p key={index} className="text-[15px] leading-relaxed text-ink">
+        <p key={index} className="text-[16px] leading-relaxed text-ink">
           <TokenText line={line.runs} />
         </p>
       ))}
@@ -101,29 +103,29 @@ export function ChartView({ profile }: Props) {
     .join(" · ");
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-14">
       <div ref={sealContainerRef} className="flex justify-center">
         <Seal pillars={[chart.year, chart.month, chart.day, chart.hour]} />
       </div>
 
       {dayMaster && archetype && archetypeRuns && (
-        <section className="flex flex-col gap-3">
+        <section className="flex flex-col gap-4">
           <div className="flex flex-col gap-0.5">
-            <Heading>Your day-master</Heading>
-            <p className="text-[12px] text-ink-soft">{DAY_MASTER_GLOSS}</p>
+            <h2 className="kicker">Your day-master</h2>
+            <p className="text-[13px] text-ink-soft">{DAY_MASTER_GLOSS}</p>
           </div>
-          <p className="font-display text-[21px] font-semibold leading-snug text-ink">
+          <p className="text-[2rem] font-medium leading-[1.08] tracking-[-0.035em] text-ink [text-wrap:balance]">
             <TokenText line={archetypeRuns} />
           </p>
           {dayMasterRest.map((line: ReadingLine, index: number) => (
-            <p key={index} className="text-[15px] leading-relaxed text-ink">
+            <p key={index} className="text-[16px] leading-relaxed text-ink">
               <TokenText line={line.runs} />
             </p>
           ))}
         </section>
       )}
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-4 border-y border-line py-6">
         <PillarColumns
           pillars={pillars}
           tenGods={chart.tenGods}
@@ -131,11 +133,11 @@ export function ChartView({ profile }: Props) {
           naYin={pillarDetailOpen ? chart.naYin : undefined}
           stars={pillarDetailOpen ? chart.shensha : undefined}
         />
-        <p className="text-center text-[11px] text-ink-soft">
+        <p className="text-center text-[12px] text-ink-soft">
           element icon solid = yang &middot; outlined = yin
         </p>
         {pillarDetailOpen && (
-          <p className="text-center text-[11px] leading-relaxed text-ink-soft">
+          <p className="text-center text-[12px] leading-relaxed text-ink-soft">
             stage = {LIFE_STAGE_GLOSS}; sound = {NAYIN_GLOSS}. Named lines below each pillar are
             its stars — motifs your chart keeps returning to.
           </p>
@@ -144,20 +146,20 @@ export function ChartView({ profile }: Props) {
           type="button"
           aria-expanded={pillarDetailOpen}
           onClick={() => setPillarDetailOpen((open) => !open)}
-          className="tap-target self-center text-[12px] text-ink-soft hover:text-ink"
+          className="btn btn-quiet min-h-[44px] self-center text-[13px]"
         >
-          {pillarDetailOpen ? "Hide pillar detail" : "More pillar detail →"}
+          {pillarDetailOpen ? "Hide pillar detail" : "More pillar detail"}
         </button>
       </div>
 
-      <section className="flex flex-col gap-4">
+      <section className="flex flex-col gap-6">
         <Heading>{elements?.title ?? "Your elements"}</Heading>
         <ElementBalance counts={chart.fiveElementCounts} />
         {elements && <Prose section={elements} />}
       </section>
 
       {chart.favorableElements.length > 0 && (
-        <section className="flex flex-col gap-4">
+        <section className="flex flex-col gap-5">
           <Heading>{suits?.title ?? "What tends to suit you"}</Heading>
           <ElementChips elements={chart.favorableElements} />
           {suits && <Prose section={suits} />}
@@ -193,7 +195,7 @@ export function ChartView({ profile }: Props) {
         />
       )}
 
-      <p className="text-[12px] leading-relaxed text-ink-soft">
+      <p className="border-t border-line pt-5 text-[13px] leading-relaxed text-ink-soft">
         Conception pillar — the classical estimate of the month you were conceived:{" "}
         {taiYuanStem.pinyin} {taiYuanStem.element} &middot; {taiYuanBranch.pinyin}{" "}
         {taiYuanBranch.element}.

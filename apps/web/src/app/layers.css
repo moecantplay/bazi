@@ -1,0 +1,5 @@
+/* Cascade-layer order, declared before any other stylesheet loads (Astryx
+   with Tailwind 3): the Astryx reset lowest, then Tailwind's preflight and
+   Hallmark's base, then Astryx parts and the Ribbon theme. Tailwind
+   components and utilities stay unlayered, so they still win. */
+@layer reset, tw-preflight, astryx-base, astryx-theme;

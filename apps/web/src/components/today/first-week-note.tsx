@@ -1,8 +1,7 @@
 /**
  * The first-week note (M24-10): on a new reader's opened days 2–7, one line
- * saying what one part of Today is for. It takes the first-day banner's slot
- * in every look, sunk into the page with a tail pointing at the cards below,
- * and a dot for each day of the week so far.
+ * saying what one part of Today is for. It takes the first-day banner's slot,
+ * just above the cards, with a dot for each day of the week so far.
  */
 
 "use client";
@@ -37,7 +36,7 @@ export function FirstWeekNote({ screen }: Props) {
         <p className="kicker">{firstWeekKicker(note.day)}</p>
         <WeekDots day={note.day} />
       </div>
-      <p className="text-[14px] leading-relaxed text-ink">{FIRST_WEEK_NOTES[note.part]}</p>
+      <p className="text-[15px] leading-relaxed text-ink">{FIRST_WEEK_NOTES[note.part]}</p>
     </section>
   );
 }

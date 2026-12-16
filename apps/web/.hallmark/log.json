@@ -1,0 +1,34 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "ribbon",
+  "axes": "light/grotesk-sans/chromatic-teal",
+  "hero": "Today: the day drawn as light, sticky beside the reading from 64rem",
+  "nav": "machined dock at the foot",
+  "footer": "none (app)",
+  "imagery": "generated canvas light; no photographs",
+  "photos": [],
+  "entry": "onboarding welcome over today's light for anyone",
+  "fingerprint": "ribbon-daylight-horizon-scrubber",
+  "sections": [
+   "day light hero",
+   "reading body",
+   "agency line",
+   "topic rows",
+   "what the day suits",
+   "today's colour",
+   "journal",
+   "next seven days"
+  ],
+  "signature": "the day drawn as light: twelve hours on a lit horizon with a machined scrubber",
+  "waived": [
+   "24b",
+   "38iii"
+  ],
+  "prompt": "a daily reading app that reads your day from a Chinese Four Pillars birth chart",
+  "date": "2026-12-16"
+ }
+]

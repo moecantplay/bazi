@@ -22,10 +22,10 @@ export function FirstDayBanner({ screen }: Props) {
   }
   const chart = chartFor(profile);
   return (
-    <section data-first-day className="card flex items-center gap-4 p-4" aria-label="Your first day">
+    <section data-first-day className="today-note flex items-center gap-4" aria-label="Your first day">
       <Seal pillars={[chart.year, chart.month, chart.day, chart.hour]} size={44} />
-      <p className="flex-1 text-[14px] leading-relaxed text-ink">
-        <span className="font-semibold">{portraitLine(chart.day.stem)}</span> Each morning, this page says how your day
+      <p className="flex-1 text-[15px] leading-relaxed text-ink">
+        <span className="font-medium">{portraitLine(chart.day.stem)}</span> Each morning, this page says how your day
         could go and one thing to do.
       </p>
     </section>

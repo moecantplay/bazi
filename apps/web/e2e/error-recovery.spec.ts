@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { E2E_LOOK, FIXTURE_A, STORE_KEY } from "./helpers";
+import { FIXTURE_A, STORE_KEY } from "./helpers";
 
 /**
  * A screen that throws while rendering shows the recovery screen, never Next's
@@ -33,7 +33,7 @@ async function seedDamagedStore(page: Page, birth: unknown): Promise<void> {
         })
       );
     },
-    [STORE_KEY, JSON.stringify({ ...FIXTURE_A, birth }), E2E_LOOK] as const
+    [STORE_KEY, JSON.stringify({ ...FIXTURE_A, birth }), "dial"] as const
   );
 }
 

@@ -1,0 +1,107 @@
+/*
+ * The topic pages (components/topic): the depth behind one of Today's
+ * cards, drawn in the same world as Today. A large Geist title on the
+ * ground over the calm ink, quiet sentence-case labels, sections parted by
+ * hairlines, and frosted panels only where a group needs holding (where it
+ * shows up, the sore spot, good for / hold off on, the drawings).
+ * Tokens from tokens.css.
+ */
+
+/* The day's element hue, AA as text on every ground in both schemes */
+:root { --topic-accent: var(--text); }
+:root[data-terrain="wood"] { --topic-accent: var(--element-wood); }
+:root[data-terrain="fire"] { --topic-accent: var(--element-fire); }
+:root[data-terrain="earth"] { --topic-accent: var(--element-earth); }
+:root[data-terrain="metal"] { --topic-accent: var(--element-metal); }
+:root[data-terrain="water"] { --topic-accent: var(--element-water); }
+
+/* ---- Header ---- */
+.topic-back { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: var(--tap-min); margin-left: calc(-1 * var(--space-sm)); padding: 0 var(--space-sm); border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 500; color: var(--text-muted); transition: color var(--dur-micro) var(--ease-out); }
+.topic-back:hover { color: var(--text); }
+.topic-title { max-width: 16ch; font-size: 2.75rem; font-weight: 500; line-height: 1.02; letter-spacing: -0.035em; color: var(--text); text-wrap: balance; }
+@media (min-width: 64rem) { .topic-title { font-size: 3.25rem; } }
+.topic-tagline { max-width: 32ch; font-size: 1.375rem; font-weight: 400; line-height: 1.3; letter-spacing: -0.015em; color: var(--topic-accent); }
+.topic-old-name { font-size: var(--text-md); line-height: 1.5; color: var(--text-muted); }
+.topic-closing { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--line); font-size: var(--text-sm); line-height: 1.55; color: var(--text-muted); }
+
+/* ---- Sections: a quiet label over the words, parted by a hairline ---- */
+.topic-section { display: flex; flex-direction: column; gap: var(--space-sm); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--line); }
+.topic-section > h2 { letter-spacing: 0; }
+.topic-body { font-size: 1.0625rem; line-height: 1.6; color: var(--text); }
+.topic-body-quiet { font-size: 15px; color: var(--text-muted); }
+.topic-label { font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--text-muted); }
+.topic-tone-favors { color: var(--element-wood); }
+.topic-tone-watch { color: var(--signal-amber); }
+.topic-tone-accent { color: var(--topic-accent); }
+
+/* The frosted panel: a group that needs holding over the art */
+.topic-card-surface, .topic-suits { display: flex; flex-direction: column; gap: var(--space-md); padding: 20px; border: var(--rule-hair) solid var(--line); border-radius: var(--radius-card); background: var(--glass); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); }
+
+/* Where it shows up */
+.topic-where-row { display: flex; flex-direction: column; gap: var(--space-2xs); }
+.topic-where-row + .topic-where-row { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--line); }
+.topic-where-line { font-size: 15.5px; line-height: 1.5; color: var(--text); }
+.topic-where-row:first-child .topic-where-line { font-size: 1.0625rem; font-weight: 500; }
+
+/* The small signs: hairline rows */
+.topic-stars { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-block: var(--rule-hair) solid var(--line); }
+.topic-star { display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-md) 0; color: var(--text); }
+.topic-star + .topic-star { border-top: var(--rule-hair) solid var(--line); }
+.topic-star-title { font-size: 1.1875rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; }
+.topic-star-line { font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+.topic-star-old-name { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+/* Good for / Hold off on */
+.topic-suits-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+.topic-suits-group + .topic-suits-group { padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--line); }
+.topic-suits-label { max-width: none; font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; line-height: 1.35; }
+.topic-suits-favors .topic-suits-label { color: var(--element-wood); }
+.topic-suits-watch .topic-suits-label { color: var(--signal-amber); }
+.topic-suits-list { display: flex; flex-direction: column; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.topic-suits-item { display: flex; align-items: baseline; gap: var(--space-sm); font-size: 15.5px; line-height: 1.45; color: var(--text); }
+.topic-suits-item::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; transform: translateY(-1px); }
+.topic-suits-favors .topic-suits-item::before { background: var(--hour-easy); }
+.topic-suits-watch .topic-suits-item::before { box-shadow: inset 0 0 0 1.5px var(--hour-rough); }
+
+/* Your sore spot and what eases it */
+.topic-sore-status { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--space-xs); padding: 6px 14px; border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--line); font-size: var(--text-sm); font-weight: 500; }
+.topic-sore-status-favors { color: var(--element-wood); }
+.topic-sore-status-watch { color: var(--signal-amber); }
+.topic-sore-status-even { color: var(--text-muted); }
+.topic-sore-group { display: flex; flex-direction: column; gap: var(--space-xs); }
+.topic-chip-row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.topic-chip { padding: 6px 14px; border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--line); font-size: var(--text-sm); font-weight: 500; color: var(--text); }
+.topic-chip-favors { border-color: color-mix(in oklab, var(--element-wood) 60%, transparent); }
+.topic-chip-watch { border-color: color-mix(in oklab, var(--signal-amber) 60%, transparent); }
+
+/* Working with it: numbered steps, or one plain bullet */
+.topic-work { display: flex; flex-direction: column; gap: var(--space-xs); padding-left: 20px; list-style: disc; font-size: 1.0625rem; line-height: 1.55; color: var(--text); }
+.topic-work::marker { color: var(--text-muted); }
+.topic-steps { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.topic-steps li { display: flex; align-items: flex-start; gap: var(--space-md); padding: var(--space-sm) 0; font-size: 1.0625rem; line-height: 1.5; color: var(--text); }
+.topic-steps li + li { border-top: var(--rule-hair) solid var(--line); }
+.topic-step-number { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: var(--rule-hair) solid var(--line); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text); }
+
+/* When it comes back: frosted date pills */
+.topic-recurrences { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.topic-date-chip { display: inline-flex; align-items: center; min-height: var(--tap-min); padding: 0 var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--line); background: var(--glass); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); font-size: var(--text-sm); font-weight: 500; color: var(--text); transition: border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.topic-date-chip:hover { border-color: var(--text-muted); }
+.topic-date-chip:active { transform: scale(0.98); }
+.topic-date-chip:focus-visible, .topic-back:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* The drawings: twelve stages as a hill, or the chart's signs */
+.topic-stage-bars { display: flex; align-items: flex-end; gap: var(--space-2xs); height: 100px; }
+.topic-stage-bar-slot { flex: 1; display: flex; align-items: flex-end; height: 100%; }
+.topic-stage-bar { width: 100%; border-radius: 999px 999px 3px 3px; background: var(--line); }
+.topic-stage-bar-today { background: var(--topic-accent); }
+.topic-stage-neighbours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); }
+.topic-stage-neighbour { display: flex; flex-direction: column; gap: var(--space-3xs); }
+.topic-stage-name { font-size: 15px; font-weight: 500; color: var(--text); }
+.topic-stage-name-today { color: var(--topic-accent); }
+.topic-sign-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
+.topic-sign-tile { display: flex; flex-direction: column; gap: var(--space-2xs); min-height: 96px; padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--line); border-radius: var(--radius-tile); background: var(--glass); -webkit-backdrop-filter: blur(var(--glass-blur)); backdrop-filter: blur(var(--glass-blur)); }
+.topic-sign-tile-met-watch { border-color: var(--signal-amber); }
+.topic-sign-tile-met-favors { border-color: var(--element-wood); }
+.topic-sign-tile-same { border-style: dashed; }
+.topic-sign-animal { font-size: 1.25rem; font-weight: 500; line-height: 1.2; letter-spacing: -0.015em; color: var(--text); }
+.topic-sign-note { font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--text-muted); }

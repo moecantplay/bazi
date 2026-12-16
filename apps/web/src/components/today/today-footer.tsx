@@ -1,4 +1,4 @@
-/** After the reading, in every look: how this reading works, the journal, the streak and the tomorrow line. */
+/** After the reading: how this reading works, the journal, the streak and the tomorrow line. */
 
 "use client";
 
@@ -27,7 +27,7 @@ export function AboutReadingLink() {
         onClick={() => setOpen(true)}
         className="tap-target self-start text-[13px] text-ink-soft hover:text-ink"
       >
-        How this reading works &rarr;
+        How this reading works
       </button>
       {open && <GlossarySheet entry={entry} onClose={() => setOpen(false)} />}
     </>
@@ -36,17 +36,21 @@ export function AboutReadingLink() {
 
 export function TodayFooter({ screen }: Props) {
   const { offset, streak, today, dateISO } = screen;
+  // A day still ahead has no journal, streak or tomorrow line.
+  if (offset > 0) {
+    return null;
+  }
   return (
-    <>
-      {offset <= 0 && <DayJournal dateISO={dateISO} isToday={offset === 0} />}
+    <div className="today-section today-footer">
+      <DayJournal dateISO={dateISO} isToday={offset === 0} />
       {offset === 0 && streak >= 2 && (
-        <p data-streak className="text-center text-[12px] text-ink-soft">
+        <p data-streak className="caption">
           {streakLine(streak, today)}
         </p>
       )}
       {offset === 0 && (
-        <p className="text-center text-[12px] text-ink-soft">Tomorrow reads differently. It&rsquo;ll be here in the morning.</p>
+        <p className="caption">Tomorrow reads differently. It&rsquo;ll be here in the morning.</p>
       )}
-    </>
+    </div>
   );
 }

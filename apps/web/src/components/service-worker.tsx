@@ -92,16 +92,16 @@ export function ServiceWorker() {
   return (
     <div
       role="status"
-      className="fixed inset-x-0 bottom-20 z-50 mx-auto flex w-fit max-w-[92vw] items-center gap-4 rounded-full bg-surface py-2 pl-5 pr-2 shadow-lg"
+      className="sheet-in sheet-surface fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.5rem)] z-50 mx-auto flex w-fit max-w-[92vw] items-center gap-4 rounded-full py-1.5 pl-5 pr-1.5 shadow-hero"
     >
-      <p className="text-[13px] text-ink">A new version is ready.</p>
+      <p className="text-[14px] font-medium text-ink">A new version is ready.</p>
       <button
         type="button"
         onClick={() => {
           accepted.current = true;
           waiting.postMessage("SKIP_WAITING");
         }}
-        className="rounded-full bg-ink px-4 py-1.5 text-[13px] font-medium text-paper"
+        className="min-h-11 rounded-full bg-ink px-5 text-[14px] font-medium text-ground transition-opacity hover:opacity-90"
       >
         Refresh
       </button>

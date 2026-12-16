@@ -19,5 +19,5 @@ export function RetiredRoute({ to }: Props) {
     router.replace(to);
   }, [router, to]);
 
-  return <main className="min-h-screen bg-paper" aria-hidden />;
+  return <main className="min-h-screen bg-ground" aria-hidden />;
 }

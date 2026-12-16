@@ -146,7 +146,7 @@ export function CitySearch({ selected, onSelect }: Props) {
           ref={listRef}
           role="listbox"
           aria-label="Matching cities"
-          className="max-h-64 overflow-y-auto rounded-field border-[1.5px] border-ink-soft bg-paper-raised"
+          className="sheet-surface max-h-64 overflow-y-auto rounded-field p-1.5"
         >
           {results.map((city, index) => {
             const active = index === activeIndex;
@@ -159,14 +159,14 @@ export function CitySearch({ selected, onSelect }: Props) {
                   // before this click lands.
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => choose(city)}
-                  className={`flex w-full items-baseline justify-between gap-2 px-4 py-2.5 text-left text-sm ${
-                    active ? "bg-paper text-ink" : "text-ink"
+                  className={`flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-[15px] text-ink ${
+                    active ? "bg-ink-tint" : ""
                   }`}
                 >
                   <span>
                     {city.name}, {city.country}
                   </span>
-                  <span className="shrink-0 text-[11px] text-ink-soft">{city.tz}</span>
+                  <span className="shrink-0 text-[12px] text-ink-soft">{city.tz}</span>
                 </button>
               </li>
             );
@@ -175,14 +175,14 @@ export function CitySearch({ selected, onSelect }: Props) {
       )}
 
       {dataset !== null && query.trim().length >= 2 && results.length === 0 && (
-        <p className="text-sm text-ink-soft">
+        <p className="text-[14px] leading-relaxed text-ink-soft">
           We couldn&rsquo;t find that city. Try the nearest larger town &mdash; timezone is what
           matters.
         </p>
       )}
 
       {dataset !== null && (
-        <p className="text-[11px] leading-snug text-ink-soft">{dataset.attribution}</p>
+        <p className="text-[12px] leading-snug text-ink-soft">{dataset.attribution}</p>
       )}
     </div>
   );

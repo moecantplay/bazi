@@ -1,36 +1,49 @@
 /**
- * Five-element balance as horizontal bars. The element hue is the bar fill; the
- * label and count are ink text beside it (DESIGN.md: element colors are fills,
- * never normal-size text). Counts come straight from the chart.
+ * Five-element balance as glowing orbs, one per element, each sized by its
+ * count; an element the chart lacks is an empty ring. The light is the fill;
+ * the name and count sit under it in the text colour (element colours are
+ * fills, never normal-size text). Counts come straight from the chart.
  */
 
 import type { Element } from "@daymaster/bazi-engine";
-import { ELEMENT_LABEL, ELEMENT_ORDER, ELEMENT_SWATCH_CLASS } from "@daymaster/presentation";
+import { ELEMENT_LABEL, ELEMENT_ORDER } from "@daymaster/presentation";
+
+const ORB: Record<Element, string> = {
+  wood: "bg-glow-wood shadow-[0_0_28px_var(--glow-wood)]",
+  fire: "bg-glow-fire shadow-[0_0_28px_var(--glow-fire)]",
+  earth: "bg-glow-earth shadow-[0_0_28px_var(--glow-earth)]",
+  metal: "bg-glow-metal shadow-[0_0_28px_var(--glow-metal)]",
+  water: "bg-glow-water shadow-[0_0_28px_var(--glow-water)]"
+};
+
+/** Orb diameter in px: a small base that grows with the count, capped so one element can't crowd the row. */
+const ORB_BASE = 14;
+const ORB_STEP = 11;
+const ORB_MAX_COUNT = 5;
+
+function orbSize(count: number): number {
+  return ORB_BASE + Math.min(count, ORB_MAX_COUNT) * ORB_STEP;
+}
 
 interface Props {
   counts: Record<Element, number>;
 }
 
 export function ElementBalance({ counts }: Props) {
-  const max = Math.max(1, ...ELEMENT_ORDER.map((element) => counts[element]));
-
   return (
-    <ul className="flex flex-col gap-2.5">
+    <ul className="flex items-end justify-between gap-2 px-1">
       {ELEMENT_ORDER.map((element) => {
         const count = counts[element];
-        const width = `${(count / max) * 100}%`;
+        const size = `${orbSize(count)}px`;
         return (
-          <li key={element} className="flex items-center gap-3">
-            <span className="w-12 shrink-0 text-[13px] text-ink">{ELEMENT_LABEL[element]}</span>
-            <span className="h-2.5 flex-1 overflow-hidden rounded-full bg-hairline">
-              <span
-                className={`block h-full rounded-full ${ELEMENT_SWATCH_CLASS[element]}`}
-                style={{ width }}
-                aria-hidden
-              />
-            </span>
-            <span className="w-4 shrink-0 text-right text-[13px] tabular-nums text-ink-soft">
-              {count}
+          <li key={element} className="flex flex-col items-center gap-3">
+            <span
+              aria-hidden
+              className={`rounded-full border border-line ${count > 0 ? ORB[element] : ""}`}
+              style={{ width: size, height: size }}
+            />
+            <span className="text-[13px] font-medium text-ink">
+              {ELEMENT_LABEL[element]} <span className="tabular-nums text-ink-soft">{count}</span>
             </span>
           </li>
         );

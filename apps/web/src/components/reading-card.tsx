@@ -1,11 +1,11 @@
 /**
- * One reading line as a tonal content card (DESIGN.md §Surfaces): the fact it
- * came from as a citation caption (when the line cites one), then the line
- * itself — a borderless `--surface` fill, radius 24; parents stack these with
- * 8px gaps. The caption opens its glossary explainer when the line carries a
- * topic; when that topic also has a read-more deep dive, the card closes with
- * a "Read more" arrow link that opens it. Text renders through TokenText
- * (line.runs) rather than stripHanCharacters(line.text) — see M19 decision F.
+ * One reading line on a frosted panel (globals.css .card): the fact it came
+ * from as a quiet citation caption (when the line cites one), then the line
+ * itself; parents stack these with 8px gaps. The caption opens its glossary
+ * explainer when the line carries a topic; when that topic also has a
+ * read-more deep dive, the card closes with a "Read more" link that opens it.
+ * Text renders through TokenText (line.runs) rather than
+ * stripHanCharacters(line.text) — see M19 decision F.
  */
 
 "use client";
@@ -13,6 +13,7 @@
 import { useState } from "react";
 import type { ReadingLine } from "@daymaster/content";
 import { readMoreEntry } from "@daymaster/content";
+import { ChevronIcon } from "@/components/chevron-icon";
 import { FactTag } from "@/components/fact-tag";
 import { GlossarySheet } from "@/components/glossary-sheet";
 import { TokenText } from "@/components/token-text";
@@ -37,7 +38,7 @@ export function ReadingCard({ line, flat = false, citation = "above" }: Props) {
     <div className={flat ? "" : "card p-5"}>
       {citation === "above" && <FactTag line={line} />}
       <p
-        className={`text-[15px] leading-relaxed text-ink ${
+        className={`text-[16px] leading-relaxed text-ink ${
           citation === "above" && line.factTagRuns ? "mt-1.5" : ""
         }`}
       >
@@ -49,9 +50,10 @@ export function ReadingCard({ line, flat = false, citation = "above" }: Props) {
           type="button"
           data-read-more
           onClick={() => setReadMoreOpen(true)}
-          className="tap-target mt-2 text-[12px] text-ink-soft hover:text-ink"
+          className="tap-target mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-ink-soft transition-colors hover:text-ink"
         >
-          Read more &rarr;
+          Read more
+          <ChevronIcon size={12} />
         </button>
       )}
       {readMoreOpen && dive && (

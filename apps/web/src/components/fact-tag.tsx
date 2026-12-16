@@ -14,6 +14,7 @@ import { glossaryEntry } from "@daymaster/content";
 import { GlossarySheet } from "@/components/glossary-sheet";
 import { TokenText } from "@/components/token-text";
 import { plainText } from "@/lib/content-runs";
+import { ChevronIcon } from "@/components/chevron-icon";
 
 interface Props {
   line: ReadingLine;
@@ -44,12 +45,10 @@ export function FactTag({ line, className = "caption" }: Props) {
           type="button"
           onClick={() => setOpen(true)}
           aria-label={`${plainText(runs)} — what is this?`}
-          className="tap-target inline-flex items-baseline gap-1 text-left hover:text-ink"
+          className="tap-target inline-flex items-baseline gap-1 text-left transition-colors hover:text-ink"
         >
           <TokenText line={runs} />
-          <span aria-hidden="true" className="text-[13px] leading-none">
-            &rsaquo;
-          </span>
+          <ChevronIcon size={12} className="self-center" />
         </button>
       </p>
       {open && <GlossarySheet entry={entry} onClose={() => setOpen(false)} />}

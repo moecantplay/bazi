@@ -41,12 +41,8 @@ export const FIXTURE_LATE_ZI = {
 
 export const STORE_KEY = "daymaster.store.v2";
 
-/**
- * The look every seeded store opens in. The whole suite runs once per look
- * (`E2E_LOOK=almanac|dial`, default trail), so every Today contract holds in
- * all three; specs that need a specific look seed `look` themselves.
- */
-export const E2E_LOOK = process.env.E2E_LOOK ?? "trail";
+/** The stored look every seeded store carries. The app draws one design, so it only keeps the document's shape. */
+const SEEDED_LOOK = "dial";
 
 /**
  * Merge a partial DaymasterStore into whatever this context has already
@@ -75,13 +71,12 @@ export async function seedStore(context: BrowserContext, partial: Record<string,
           activePersonId: null,
           theme: "system",
           look,
-          // Seeded readers have already been told about looks; look-picker.spec.ts seeds without it.
           lookPromptSeen: true
         };
       }
       window.localStorage.setItem(key, JSON.stringify({ ...store, ...partialValue }));
     },
-    [STORE_KEY, JSON.stringify(partial), E2E_LOOK] as const
+    [STORE_KEY, JSON.stringify(partial), SEEDED_LOOK] as const
   );
 }
 

@@ -43,14 +43,9 @@ interface ManifestProps {
 /** Every activity with its leaning on a short track, modern name over classical category. */
 export function ActivityManifest({ cells }: ManifestProps) {
   return (
-    <ul data-activity-manifest className="mt-3 flex flex-col gap-0.5" aria-label="All 10 activities in detail">
-      {cells.map((cell, index) => (
-        <li
-          key={cell.key}
-          className={`flex items-center gap-3 bg-paper px-3 py-2.5 ${
-            index === 0 ? "rounded-t-[14px]" : ""
-          } ${index === cells.length - 1 ? "rounded-b-[14px]" : ""}`}
-        >
+    <ul data-activity-manifest className="stack" aria-label="All 10 activities in detail">
+      {cells.map((cell) => (
+        <li key={cell.key} className="flex items-center gap-3 py-2.5">
           <svg viewBox="0 0 100 30" aria-hidden="true" className="h-4 w-12 flex-none">
             <line x1="6" x2="94" y1="15" y2="15" stroke="var(--ink-soft)" strokeWidth="1.6" strokeDasharray="2.6 3.2" opacity="0.55" />
             <circle
@@ -63,8 +58,8 @@ export function ActivityManifest({ cells }: ManifestProps) {
             />
           </svg>
           <div className="flex flex-col">
-            <span className="text-[13.5px] font-semibold text-ink">{cell.label}</span>
-            <span className="text-[11.5px] text-ink-soft">{cell.classical}</span>
+            <span className="text-[14px] font-medium text-ink">{cell.label}</span>
+            <span className="text-[13px] text-ink-soft">{cell.classical}</span>
           </div>
         </li>
       ))}

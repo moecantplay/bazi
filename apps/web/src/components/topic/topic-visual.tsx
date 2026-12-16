@@ -25,7 +25,7 @@ function StageArc({ visual }: { visual: Extract<TopicVisual, { kind: "stage-arc"
       <div className="topic-stage-neighbours">
         {neighbours.map(([label, name]) => (
           <div key={label} className="topic-stage-neighbour">
-            <span className={label === "Today" ? "topic-mono-label topic-tone-accent" : "topic-mono-label"}>{label}</span>
+            <span className={label === "Today" ? "topic-label topic-tone-accent" : "topic-label"}>{label}</span>
             <span className={label === "Today" ? "topic-stage-name topic-stage-name-today" : "topic-stage-name"}>{name}</span>
           </div>
         ))}
@@ -40,7 +40,7 @@ function SignTiles({ visual }: { visual: Extract<TopicVisual, { kind: "signs" }>
       <div data-topic-visual="signs" className="topic-sign-grid">
         {visual.signs.map((sign) => (
           <div key={sign.area} className={sign.mark === "met" ? `topic-sign-tile topic-sign-tile-met-${visual.tone}` : sign.mark === "same" ? "topic-sign-tile topic-sign-tile-same" : "topic-sign-tile"}>
-            <span className="topic-mono-label">{sign.area}</span>
+            <span className="topic-label">{sign.area}</span>
             <span className="topic-sign-animal">{sign.animal}</span>
             {sign.note && <span className={sign.mark === "met" ? `topic-sign-note topic-tone-${visual.tone}` : "topic-sign-note"}>{sign.note}</span>}
           </div>

@@ -1,44 +1,56 @@
 /**
- * The Today screen: one state hook and one screen model, rendered in the
- * user's chosen look (DESIGN.md v5 §Looks). Keyed on the displayed date so
- * the arrival motion replays on a new day or a date change, not on every
- * tab return.
+ * The Today screen: the day drawn in ink behind everything, the first screen
+ * over it, then the reading on a frosted sheet that scrolls up over the art
+ * (from 64rem, a column beside the first screen). One state hook and one
+ * screen model; keyed on the displayed date, so the arrival replays and the
+ * scrubber reopens on a new day, but not on every tab return.
  */
 
 "use client";
 
-import { useEffect, useState } from "react";
-import { LookSwitch } from "@/components/look-switch";
-import { TodayEditorial } from "@/components/looks/almanac/today-editorial";
-import { TodayInstrument } from "@/components/looks/dial/today-instrument";
-import { TodayExplorer } from "@/components/looks/trail/today-explorer";
-import { LookIntroSheet } from "@/components/today/look-intro-sheet";
+import { ElevationProfile } from "@/components/elevation-profile";
+import { InkBackdrop } from "@/components/ink/ink-backdrop";
+import { YourHours } from "@/components/today/day-light/your-hours";
+import { FirstDayBanner } from "@/components/today/first-day-banner";
+import { FirstWeekNote } from "@/components/today/first-week-note";
+import { ReadingBody } from "@/components/today/reading-body";
+import { TodayColour } from "@/components/today/today-colour";
+import { TodayFirstScreen } from "@/components/today/today-first-screen";
+import { TodayFooter } from "@/components/today/today-footer";
+import { TodaySuits } from "@/components/today/today-suits";
+import { TopicCards } from "@/components/today/topic-cards";
 import { useTodayScreen } from "@/components/today/use-today-screen";
-import { shouldShowLookIntro } from "@/lib/store";
 import type { StoredProfile } from "@/lib/store-types";
 
 interface Props {
   profile: StoredProfile;
 }
 
+const READING_ID = "today-reading";
+
 export function TodayView({ profile }: Props) {
   const screen = useTodayScreen(profile);
-  // Storage is client-only, so whether to show the one-time look note is read after mount.
-  const [lookIntroOpen, setLookIntroOpen] = useState(false);
-  useEffect(() => {
-    setLookIntroOpen(shouldShowLookIntro());
-  }, []);
+  const { model } = screen;
 
   return (
     <>
-      <div key={screen.dateISO} className="arrive">
-        <LookSwitch
-          trail={<TodayExplorer screen={screen} />}
-          almanac={<TodayEditorial screen={screen} />}
-          dial={<TodayInstrument screen={screen} />}
-        />
+      <InkBackdrop variant="full" seed={`${screen.dateISO}:${model.dayPillar.stem}${model.dayPillar.branch}`} />
+      <div key={screen.dateISO} className="arrive today-layout">
+        <TodayFirstScreen screen={screen} readingId={READING_ID} />
+        <section id={READING_ID} tabIndex={-1} aria-label="Today's reading" className="today-sheet">
+          {/* The frost sits on its own layer: a backdrop filter on the section would trap the fixed glossary sheets inside it. */}
+          <div aria-hidden className="sheet-surface today-sheet-frost" />
+          <ReadingBody reading={model.reading} dateISO={screen.dateISO} delay={3} />
+          <YourHours screen={screen} />
+          <FirstDayBanner screen={screen} />
+          <FirstWeekNote screen={screen} />
+          <TopicCards cards={model.reading.cards} dateISO={screen.dateISO} />
+          <TodaySuits screen={screen} />
+          <TodayColour screen={screen} />
+          <TodayFooter screen={screen} />
+          <ElevationProfile profile={screen.profile} today={screen.today} selectedISO={screen.dateISO} onSelect={screen.jumpTo} />
+        </section>
       </div>
-      {lookIntroOpen && <LookIntroSheet profile={profile} onDone={() => setLookIntroOpen(false)} />}
     </>
   );
 }

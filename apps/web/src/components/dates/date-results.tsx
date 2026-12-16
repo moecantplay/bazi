@@ -1,7 +1,8 @@
 /**
- * The ranked date-finder results: one card per day, best first. Each card shows
+ * The ranked date-finder results, best first: the top day leads on a frosted
+ * panel with its verdict, every other day follows as a hairline row. Each shows
  * the date, the day's transit pillar, its officer (name plus everyday gloss),
- * and a tinted pillar cell for every chart — leaf-green where the day favours
+ * and a tinted pill for every chart — leaf-green where the day favours
  * that chart, flame-orange where it meets friction, plain paper where it's
  * even. The cinnabar red belongs to the seal, so friction reads as Fire, not
  * cinnabar. The top day carries its verdict line underneath.
@@ -16,7 +17,7 @@ import { PillarGlyph } from "@/components/pillar-glyph";
 import { ReadingCard } from "@/components/reading-card";
 
 function OfficerName({ officer }: { officer: DateCandidate["officer"] }) {
-  return <span className="text-[13px] text-ink">{officer.english}</span>;
+  return <span className="text-[14px] text-ink">{officer.english}</span>;
 }
 
 function LeaningCell({
@@ -28,17 +29,14 @@ function LeaningCell({
 }) {
   return (
     <div
-      className="flex flex-col items-center gap-0.5 rounded-lg px-3 py-1.5"
+      className="inline-flex min-h-8 items-baseline gap-1.5 rounded-full border border-line px-3 py-1.5"
       style={{ background: LEANING_TINT[assessment.leaning] }}
       aria-label={`${label}: ${LEANING_WORD[assessment.leaning]}`}
     >
-      <span className="text-[12px] leading-none text-ink">
-        {LEANING_WORD[assessment.leaning]}
-      </span>
       {/* Full ink, not ink-soft: muted text on the tinted leaning fill fails
-          AA (measured 3.14-3.65:1 across terrains) — same fix as the
-          segmented-control tinted-background bug. */}
-      <span className="text-[10px] text-ink">{label}</span>
+          AA (measured 3.14-3.65:1 across terrains). */}
+      <span className="text-[12px] font-medium leading-none text-ink">{label}</span>
+      <span className="text-[12px] leading-none text-ink">{LEANING_WORD[assessment.leaning]}</span>
     </div>
   );
 }
@@ -61,16 +59,21 @@ export function DateResults({ candidates, chartLabels, verdictSeedBase }: Props)
   }
 
   return (
-    <ol data-date-results className="flex flex-col gap-3">
+    <ol data-date-results className="flex flex-col">
       {candidates.map((candidate, index) => (
-        <li key={candidate.date} className="card p-4">
+        <li
+          key={candidate.date}
+          className={index === 0 ? "panel mb-4 p-5" : "border-t border-line py-4 last:border-b"}
+        >
           <div className="flex items-start justify-between gap-3">
             <div className="flex flex-col gap-1">
-              <span className="text-[15px] text-ink">{formatLong(candidate.date)}</span>
+              <span className={index === 0 ? "text-[22px] font-medium leading-tight tracking-[-0.02em] text-ink" : "text-[17px] font-medium text-ink"}>
+                {formatLong(candidate.date)}
+              </span>
               <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <OfficerName officer={candidate.officer} />
                 {OFFICER_GLOSSES[candidate.officer.key] && (
-                  <span className="text-[11px] text-ink-soft">
+                  <span className="text-[13px] text-ink-soft">
                     {OFFICER_GLOSSES[candidate.officer.key]}
                   </span>
                 )}
@@ -90,7 +93,7 @@ export function DateResults({ candidates, chartLabels, verdictSeedBase }: Props)
           </div>
 
           {index === 0 && (
-            <div className="mt-3 border-t border-hairline pt-3">
+            <div className="mt-4 border-t border-line pt-4">
               <ReadingCard
                 flat
                 line={dateVerdictLine(candidate, `${verdictSeedBase}|${candidate.date}`)}

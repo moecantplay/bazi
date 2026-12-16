@@ -6,7 +6,9 @@
  *
  * Stays in the app layer rather than presentation because it can't be
  * cleanly separated from browser Canvas APIs (M19 rebuild, phases 1 and 5).
- * Draws with Trail's Bricolage/Figtree pair.
+ * Draws in Geist at the weights the app loads (400–600). Theme colours are
+ * light-dark() values a canvas can't read, so each is resolved to a real
+ * colour through a probe element first.
  */
 
 interface ShareCardInput {
@@ -29,11 +31,29 @@ function cssVar(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 }
 
+/**
+ * A colour token as the literal colour the page shows now: a hidden probe
+ * takes it as its colour, so light-dark() lands on the current scheme.
+ */
+function resolvedColour(name: string, fallback: string): string {
+  const probe = document.createElement("span");
+  probe.hidden = true;
+  probe.style.color = `var(${name}, ${fallback})`;
+  document.body.append(probe);
+  const colour = getComputedStyle(probe).color;
+  probe.remove();
+  return colour || fallback;
+}
+
 /** The seal SVG as a standalone image, its var() colors made literal. */
 async function sealAsImage(sealSvg: SVGSVGElement): Promise<HTMLImageElement> {
   let markup = sealSvg.outerHTML;
-  for (const name of ["--cinnabar", "--seal-paper", "--paper"]) {
-    markup = markup.replaceAll(`var(${name})`, cssVar(name));
+  for (const [name, fallback] of [
+    ["--cinnabar", "#BF3A2B"],
+    ["--seal-paper", "#F5F6F4"],
+    ["--paper", "#F1F4EA"]
+  ] as const) {
+    markup = markup.replaceAll(`var(${name})`, resolvedColour(name, fallback));
   }
   // React omits xmlns on inline SVG; a standalone SVG document requires it.
   if (!markup.includes("xmlns=")) {
@@ -86,11 +106,10 @@ async function drawCard({ sealSvg, pillarLine, archetype }: ShareCardInput): Pro
     throw new Error("canvas 2d context unavailable");
   }
 
-  const paper = cssVar("--paper") || "#f5f6f4";
-  const ink = cssVar("--ink") || "#20242b";
-  const inkSoft = cssVar("--ink-soft") || "#5c636e";
-  const displayFont = cssVar("--font-bricolage") || "serif";
-  const sansFont = cssVar("--font-figtree") || "sans-serif";
+  const paper = resolvedColour("--paper", "#F1F4EA");
+  const ink = resolvedColour("--ink", "#16140F");
+  const inkSoft = resolvedColour("--ink-soft", "#5C5A55");
+  const font = cssVar("--font-sans") || "sans-serif";
 
   context.fillStyle = paper;
   context.fillRect(0, 0, WIDTH, HEIGHT);
@@ -100,7 +119,7 @@ async function drawCard({ sealSvg, pillarLine, archetype }: ShareCardInput): Pro
 
   context.textAlign = "center";
   context.fillStyle = ink;
-  context.font = `500 56px ${sansFont}`;
+  context.font = `500 56px ${font}`;
   context.fillText(pillarLine, WIDTH / 2, 660);
 
   // Step the archetype's type size down until the block clears the footer.
@@ -111,7 +130,7 @@ async function drawCard({ sealSvg, pillarLine, archetype }: ShareCardInput): Pro
   let lines: string[] = [];
   let lineHeight = 0;
   for (; fontSize >= 38; fontSize -= 6) {
-    context.font = `800 ${fontSize}px ${displayFont}`;
+    context.font = `600 ${fontSize}px ${font}`;
     lines = wrapText(context, archetype, maxTextWidth);
     lineHeight = Math.round(fontSize * 1.38);
     if (blockTop + lines.length * lineHeight <= blockBottom) {
@@ -123,7 +142,7 @@ async function drawCard({ sealSvg, pillarLine, archetype }: ShareCardInput): Pro
   });
 
   context.fillStyle = inkSoft;
-  context.font = `400 34px ${sansFont}`;
+  context.font = `400 34px ${font}`;
   context.fillText("Daymaster — a daily reading from your four pillars", WIDTH / 2, HEIGHT - 100);
 
   return await new Promise((resolve, reject) => {

@@ -1,6 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
-  E2E_LOOK,
   FIXTURE_A,
   STORE_KEY,
   completeOnboarding,
@@ -85,9 +84,9 @@ test("turning counts off in Settings stops events and the script", async ({ page
 
   await page.goto("/settings/");
   const toggle = page.getByRole("switch", { name: "Share anonymous usage counts" });
-  await expect(toggle).toHaveAttribute("aria-checked", "true");
+  await expect(toggle).toBeChecked();
   await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-checked", "false");
+  await expect(toggle).not.toBeChecked();
 
   await page.getByRole("button", { name: "Download my data" }).click();
   expect(await events(page, "backup-downloaded")).toHaveLength(0);
@@ -122,19 +121,6 @@ test("Global Privacy Control means nothing is counted, and Settings says so", as
   await expect(page.getByText("Your browser asks sites not to track you, so nothing is counted.")).toBeVisible();
   await expect(page.getByRole("switch", { name: "Share anonymous usage counts" })).toHaveCount(0);
   expect(await page.evaluate(() => "umami" in window)).toBe(false);
-});
-
-test("choosing a look in Settings is counted with where it was chosen", async ({ page, context }) => {
-  await seedProfile(context, FIXTURE_A);
-
-  // Pick a look other than the one this pass seeded, so the choice is a change.
-  const [look, name] = E2E_LOOK === "dial" ? ["almanac", "Editorial"] : ["dial", "Instrument"];
-
-  await page.goto("/settings/");
-  await page.getByRole("radio", { name: new RegExp(`^${name}`) }).click();
-  await expect.poll(async () => events(page, "look-chosen")).toEqual([
-    { name: "look-chosen", data: { look, where: "settings" } }
-  ]);
 });
 
 test("onboarding counts each step reached and the look it finished with", async ({ page }) => {

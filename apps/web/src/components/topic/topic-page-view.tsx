@@ -13,6 +13,7 @@ import { useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { dayTerrain, formatLong, topicPageFor, type StoredProfile } from "@daymaster/presentation";
+import { ChevronIcon } from "@/components/chevron-icon";
 import { TokenText } from "@/components/token-text";
 import { TopicParagraphs, TopicRecurrences, TopicSection, TopicSteps, TopicWhereCard } from "@/components/topic/topic-sections";
 import { TopicSoreSpot } from "@/components/topic/topic-sore-spot";
@@ -47,13 +48,14 @@ export function TopicPageView({ profile }: Props) {
   }
 
   return (
-    <article data-topic-page className="flex flex-col gap-6 pt-6">
-      <Link href={todayHref(date)} className="read-more tap-target self-start">
-        <span aria-hidden>&lsaquo;</span> Today
+    <article data-topic-page className="flex flex-col gap-8 pt-6">
+      <Link href={todayHref(date)} className="topic-back">
+        <ChevronIcon direction="left" size={14} />
+        Today
       </Link>
-      <header className="flex flex-col gap-3">
+      <header className="flex flex-col gap-4">
         <p className="kicker">{formatLong(date)}</p>
-        <h1 className="font-display text-[34px] leading-[1.07] tracking-[-0.022em] text-ink [text-wrap:balance]">
+        <h1 className="topic-title">
           <TokenText line={page.title} />
         </h1>
         {page.tagline && (
@@ -85,7 +87,7 @@ export function TopicPageView({ profile }: Props) {
       {page.work.length > 0 && <TopicSteps lines={page.work} />}
       {page.recurrences.length > 0 && <TopicRecurrences dates={page.recurrences} topic={topic} />}
       <TopicSection label="Where the name comes from">
-        <p className="text-[15px] leading-relaxed text-ink-soft">
+        <p className="topic-body topic-body-quiet">
           <TokenText line={page.nameOrigin} />
         </p>
       </TopicSection>

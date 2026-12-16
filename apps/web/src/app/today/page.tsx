@@ -8,7 +8,7 @@ export default function TodayPage() {
   return (
     <ProfileGate>
       {(profile) => (
-        <AppShell title="Today" bleed>
+        <AppShell title="Today" bleed wide backdrop={false}>
           <TodayView profile={profile} />
         </AppShell>
       )}

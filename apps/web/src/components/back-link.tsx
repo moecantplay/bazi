@@ -1,14 +1,15 @@
 /**
  * A quiet "back" affordance for leaf screens that sit outside the bottom nav
  * (the date finder is reached by link from Today and Compare, so it has no tab
- * of its own to return through). Mirrors the trailing-arrow link style used
- * elsewhere, with the arrow leading instead. Falls back to Today when there is
- * no history entry to pop (opened cold from a shared or bookmarked URL).
+ * of its own to return through): a leading chevron and the word, muted, on a
+ * 44px target. Falls back to Today when there is no history entry to pop
+ * (opened cold from a shared or bookmarked URL).
  */
 
 "use client";
 
 import { useRouter } from "next/navigation";
+import { ChevronIcon } from "@/components/chevron-icon";
 
 export function BackLink() {
   const router = useRouter();
@@ -25,9 +26,10 @@ export function BackLink() {
     <button
       type="button"
       onClick={goBack}
-      className="tap-target -mb-2 self-start text-[12px] text-ink-soft hover:text-ink"
+      className="-ml-3 flex min-h-11 items-center gap-1 self-start rounded-full px-3 text-[13px] font-medium text-ink-soft transition-colors hover:text-ink"
     >
-      &larr; Back
+      <ChevronIcon direction="left" size={14} />
+      Back
     </button>
   );
 }

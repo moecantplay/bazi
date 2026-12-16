@@ -30,7 +30,6 @@ export type UsageEvent =
         sinceFirstChart: SinceFirstChartBucket;
       };
     }
-  | { name: "look-chosen"; data: { look: LookPreference; where: "onboarding" | "settings" | "note" } }
   | { name: "onboarding-step"; data: { step: OnboardingStepName } }
   | { name: "onboarding-finished"; data: { look: LookPreference } }
   | { name: "reading-marked"; data: { mark: JournalMark } }

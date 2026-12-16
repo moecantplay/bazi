@@ -281,7 +281,10 @@ export function loadThemePreference(): ThemePreference {
   return loadStore().theme;
 }
 
-/** Stamp (or clear) data-theme on <html> so the CSS tokens switch immediately. */
+/** Fired on window whenever the theme preference is applied; Astryx's root Theme follows it (AstryxThemeRoot). */
+export const THEME_CHANGE_EVENT = "daymaster:theme-change";
+
+/** Stamp (or clear) data-theme on <html> so the CSS tokens switch immediately, and tell the Astryx root. */
 export function applyThemePreference(theme: ThemePreference): void {
   if (typeof document === "undefined") {
     return;
@@ -291,31 +294,13 @@ export function applyThemePreference(theme: ThemePreference): void {
   } else {
     document.documentElement.dataset.theme = theme;
   }
+  window.dispatchEvent(new CustomEvent<ThemePreference>(THEME_CHANGE_EVENT, { detail: theme }));
 }
 
 /** Persist the preference and apply it immediately, matching the pre-paint init script's read shape. */
 export function saveThemePreference(theme: ThemePreference): void {
   saveStore({ ...loadStore(), theme });
   applyThemePreference(theme);
-}
-
-/** The user's chosen look. Defaults to DEFAULT_LOOK. */
-export function loadLookPreference(): LookPreference {
-  return loadStore().look;
-}
-
-/** Stamp data-look on <html> so look-keyed CSS and useLook() switch immediately. */
-export function applyLookPreference(look: LookPreference): void {
-  if (typeof document === "undefined") {
-    return;
-  }
-  document.documentElement.dataset.look = look;
-}
-
-/** Persist the look as the reader's choice and apply it immediately, matching the pre-paint init script's read shape. */
-export function saveLookPreference(look: LookPreference): void {
-  saveStore({ ...loadStore(), look, lookPromptSeen: true });
-  applyLookPreference(look);
 }
 
 /** Whether this reader allows anonymous usage counts (M19.8-06). */
@@ -329,11 +314,7 @@ export function saveUsageCountsPreference(allowed: boolean): void {
 
 /** Onboarding's save: the new profile, its look, and the start of the reader's first week, together. */
 export function saveOnboardingResult(profile: StoredProfile, look: LookPreference): boolean {
-  const saved = saveStore({ ...loadStore(), profile, look, lookPromptSeen: true, firstWeek: startFirstWeek() });
-  if (saved) {
-    applyLookPreference(look);
-  }
-  return saved;
+  return saveStore({ ...loadStore(), profile, look, lookPromptSeen: true, firstWeek: startFirstWeek() });
 }
 
 /** The reader's first week, or null when it's over or never started. */
@@ -343,18 +324,6 @@ export function loadFirstWeek(): FirstWeekState | null {
 
 export function setFirstWeek(firstWeek: FirstWeekState | null): void {
   saveStore({ ...loadStore(), firstWeek });
-}
-
-/** True for a reader with a profile who has never been told they can choose a look. */
-export function shouldShowLookIntro(): boolean {
-  const store = loadStore();
-  return store.profile !== null && !store.lookPromptSeen;
-}
-
-/** The one-time note's answer (keeping the current look counts): save it, apply it, never ask again. */
-export function answerLookIntro(look: LookPreference): void {
-  saveStore({ ...loadStore(), look, lookPromptSeen: true });
-  applyLookPreference(look);
 }
 
 /** Clears the store, the streak, the moved notice, and this-device transient onboarding/share-link state. Leaves nothing else behind. */

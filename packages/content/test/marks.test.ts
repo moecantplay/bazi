@@ -25,7 +25,6 @@ const SYSTEM_TERMS = [/\bclash/i, /\bcombine/i, /\bsign\b/i, /old calendars/i];
 const THEME_BOUND = [/\bdark\b/i, /\bblack\b/i, /\bwhite\b/i, /\bgr[ae]y\b/i];
 
 /** Instrument and the route draw rings, arcs and circles: no dots or dashes on them. */
-const NOT_ON_RINGS_OR_ROUTE = [/\bdots?\b/i, /\bdash(es)?\b/i];
 
 describe("what the marks mean", () => {
   for (const topic of Object.values(MARKS_TOPIC)) {
@@ -37,46 +36,21 @@ describe("what the marks mean", () => {
     });
   }
 
-  for (const topic of [MARKS_TOPIC.dial, MARKS_TOPIC.trailRoute]) {
-    it(`${topic}: names no dot or dash, which it doesn't draw`, () => {
-      const text = sheetText(topic);
-      for (const pattern of NOT_ON_RINGS_OR_ROUTE) {
-        expect(pattern.test(text), `${topic} matches ${pattern}`).toBe(false);
-      }
-    });
-  }
-
-  it("Instrument names its rings and every mark on the dial", () => {
-    const text = sheetText(MARKS_TOPIC.dial);
-    for (const mark of ["solid green ring", "dashed amber ring", "faint ring", "noon at the top", "midnight at the bottom", "hand", "amber arc", "green arc", "thin arc just outside the ring", "best hour's animal wears a star", "best hour, labelled Suits you", "animals round the edge"]) {
-      expect(text).toContain(mark);
-    }
-  });
-
-  it("Editorial names its three dots", () => {
-    const text = sheetText(MARKS_TOPIC.almanac);
-    for (const mark of ["dot", "green", "amber", "faint dot", "highlighted cell", "its dot turns plain"]) {
-      expect(text).toContain(mark);
-    }
-  });
-
-  it("Explorer's week names its heights and animals", () => {
+  it("the week strip names its heights and animals", () => {
     const text = sheetText(MARKS_TOPIC.trailWeek);
     for (const mark of ["high day", "low day", "middle", "animal", "filled disc"]) {
       expect(text).toContain(mark);
     }
   });
 
-  it("Explorer's route names every mark on it", () => {
+  it("the hours sheet names every mark on Today's horizon", () => {
     const text = sheetText(MARKS_TOPIC.trailRoute);
-    for (const mark of ["morning", "evening", "solid stretch", "labelled NOW", "amber circle with an X", "green circle", "star", "best hour, labelled Suits you"]) {
+    for (const mark of ["11 pm on the left", "noon", "two-hour stretch", "hollow ring", "green dot", "star marks your best hour", "labelled Now", "lit ring follows the slider"]) {
       expect(text).toContain(mark);
     }
   });
 
-  it("every rough mark comes with what to do with it", () => {
-    for (const topic of [MARKS_TOPIC.dial, MARKS_TOPIC.trailRoute]) {
-      expect(sheetText(topic)).toContain("rough hour, when small things tend to jostle: keep it for routine work");
-    }
+  it("the rough mark comes with what to do with it", () => {
+    expect(sheetText(MARKS_TOPIC.trailRoute)).toContain("rough hour, when small things tend to jostle: keep it for routine work");
   });
 });

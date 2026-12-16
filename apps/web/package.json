@@ -9,19 +9,22 @@
     "lint": "eslint .",
     "test": "vitest run",
     "e2e": "playwright install chromium webkit && pnpm run build:e2e && playwright test",
-    "e2e:looks": "playwright install chromium webkit && pnpm run build:e2e && E2E_LOOK=trail playwright test && E2E_LOOK=almanac playwright test && E2E_LOOK=dial playwright test",
     "build:e2e": "NEXT_PUBLIC_ANALYTICS_SCRIPT_URL=/__e2e/analytics.js NEXT_PUBLIC_ANALYTICS_SITE_ID=e2e pnpm run build",
-    "e2e:ci": "pnpm run build:e2e && E2E_LOOK=trail playwright test && E2E_LOOK=almanac playwright test && E2E_LOOK=dial playwright test"
+    "e2e:ci": "pnpm run build:e2e && playwright test"
   },
   "dependencies": {
+    "@astryxdesign/core": "0.7.26",
+    "@astryxdesign/theme-neutral": "0.7.26",
     "@daymaster/bazi-engine": "workspace:*",
     "@daymaster/content": "workspace:*",
     "@daymaster/presentation": "workspace:*",
+    "@stylexjs/stylex": "0.19.2",
     "next": "^15.1.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@astryxdesign/cli": "0.7.26",
     "@eslint/eslintrc": "^3.2.0",
     "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.5",

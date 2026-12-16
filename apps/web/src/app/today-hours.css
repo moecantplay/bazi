@@ -1,0 +1,41 @@
+/*
+ * "Your hours" on Today's reading sheet: the day's twelve two-hour blocks
+ * along one horizon (easy round, yours a star, rough a ring, NOW a pill), and
+ * the scrubber's readout of the hour it holds. The marks wear the hour tokens,
+ * the same as the first screen's pills.
+ */
+
+.day-light-horizon { min-height: 92px; }
+
+.dl-line { stroke: var(--line); stroke-width: 1; }
+.dl-label { fill: var(--text-muted); font: 500 12px var(--font-body); }
+.dl-point { fill: var(--text-muted); }
+.dl-easy { fill: var(--hour-easy); }
+.dl-rough { fill: var(--ground); stroke: var(--hour-rough); stroke-width: 2; }
+.dl-star { fill: var(--hour-best); }
+.dl-index line { stroke: var(--text-muted); stroke-width: 1; }
+.dl-index circle { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.dl-now-line { stroke: var(--text); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.6; }
+.dl-now-pill { fill: var(--text); }
+.dl-now-text { fill: var(--ground); font: 500 12px var(--font-body); font-variant-numeric: tabular-nums; }
+
+/* The first screen's pill marks, drawn like the horizon's. */
+.hour-pill-easy { fill: var(--hour-easy); }
+.hour-pill-best { fill: var(--hour-best); }
+.hour-pill-rough { fill: none; stroke: var(--hour-rough); stroke-width: 1.5; }
+
+/* The scrubber's readout: the held hour's window as the one big figure, in its mark's colour. */
+.hour-scrubber { display: flex; flex-direction: column; gap: var(--space-sm); }
+.hour-readout { display: flex; flex-direction: column; gap: var(--space-xs); }
+.hour-readout-window { display: flex; align-items: center; gap: var(--space-sm); font-size: 2rem; font-weight: 500; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }
+.hour-readout[data-tone="best"] .hour-readout-window { color: var(--hour-best); }
+.hour-readout[data-tone="easy"] .hour-readout-window { color: var(--hour-easy); }
+.hour-readout[data-tone="rough"] .hour-readout-window { color: var(--hour-rough); }
+.hour-readout-now { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--text); color: var(--ground); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0; }
+.hour-readout-line { min-height: 3em; font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+
+/* The index walks to the held hour; under reduced motion it jumps. */
+@media (prefers-reduced-motion: no-preference) {
+  .dl-index { transition: transform var(--dur-long) var(--ease-out); }
+  .hour-readout-window { transition: color var(--dur-short) var(--ease-out); }
+}

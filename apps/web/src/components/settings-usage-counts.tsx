@@ -22,7 +22,7 @@ export function SettingsUsageCounts() {
 
   if (browserAsksNotToTrack()) {
     return (
-      <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">
+      <p className="py-4 text-[13px] leading-relaxed text-ink-soft">
         Your browser asks sites not to track you, so nothing is counted.
       </p>
     );
@@ -39,9 +39,9 @@ export function SettingsUsageCounts() {
   }
 
   return (
-    <div className="mt-4 flex items-start justify-between gap-4">
+    <div className="flex items-start justify-between gap-4 py-4">
       <div className="flex-1">
-        <p className="text-[15px] text-ink">{LABEL}</p>
+        <p className="text-[16px] font-medium text-ink">{LABEL}</p>
         <p className="mt-1 text-[13px] leading-relaxed text-ink-soft">
           Counts which screens and looks get used, so the app can get better. Never your birth
           details, notes, or anything that identifies you. No cookies.

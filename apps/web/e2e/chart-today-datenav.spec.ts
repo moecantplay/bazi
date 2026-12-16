@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { addDays, E2E_LOOK, FIXTURE_A, longDate, pinClock, seedProfile } from "./helpers";
+import { addDays, FIXTURE_A, longDate, pinClock, seedProfile } from "./helpers";
 
 const TODAY = "2026-07-07";
 
@@ -106,16 +106,13 @@ test("the map hero times its marks: the day's hours ride the route, chart relati
   await pinClock(context, `${TODAY}T09:00:00Z`);
   await page.goto("/today/");
 
-  // Explorer's route (the other looks' hour graphics: today-looks.spec.ts).
-  if (E2E_LOOK === "trail") {
-    // The route's summary names both hours by clock window, never as a fixed slot.
-    const hero = page.locator('svg[aria-label^="Today\'s route"]');
-    await expect(hero).toHaveAttribute("aria-label", /rough hour \d{1,2}(?: [ap]m)?–\d{1,2} [ap]m/);
-    await expect(hero).toHaveAttribute("aria-label", /easy hour \d{1,2}(?: [ap]m)?–\d{1,2} [ap]m/);
-    await expect(hero.locator('[data-waypoint="hours"]')).toHaveCount(2);
-    // Day-long relations are told in the reading, never placed on the route (DESIGN.md v5 §Explorer).
-    await expect(hero.locator('[data-waypoint="all-day"]')).toHaveCount(0);
-  }
+  // The horizon's summary names both hours by clock window, never as a fixed slot.
+  const hero = page.locator('svg[aria-label^="Today\'s route"]');
+  await expect(hero).toHaveAttribute("aria-label", /rough hour \d{1,2}(?: [ap]m)?–\d{1,2} [ap]m/);
+  await expect(hero).toHaveAttribute("aria-label", /easy hour \d{1,2}(?: [ap]m)?–\d{1,2} [ap]m/);
+  await expect(hero.locator('[data-waypoint="hours"]')).toHaveCount(2);
+  // Day-long relations are told in the reading, never placed on the horizon.
+  await expect(hero.locator('[data-waypoint="all-day"]')).toHaveCount(0);
 
   // The hours card names the same two windows.
   const hours = page.locator('[data-topic="hours"]');

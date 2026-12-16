@@ -21,13 +21,13 @@ export function TopicSoreSpot({ sore }: { sore: TopicSore }) {
       <div data-topic-sore className="topic-card-surface">
         <p className={`topic-sore-status topic-sore-status-${STATUS_TONE[sore.status]}`}>{sore.statusLabel}</p>
         <div className="topic-sore-group">
-          <span className="topic-mono-label topic-tone-watch">Your sore spot</span>
+          <span className="topic-label topic-tone-watch">Your sore spot</span>
           <div className="topic-chip-row">
             <span className="topic-chip topic-chip-watch">{sore.problem}</span>
           </div>
         </div>
         <div className="topic-sore-group">
-          <span className="topic-mono-label topic-tone-favors">What eases it</span>
+          <span className="topic-label topic-tone-favors">What eases it</span>
           <div className="topic-chip-row">
             {sore.remedies.map((remedy) => (
               <span key={remedy} className="topic-chip topic-chip-favors">

@@ -24,7 +24,7 @@ export function DateStep({ value, onChange, onNext }: Props) {
       primaryDisabled={!inRange}
     >
       <label className="flex flex-col gap-2">
-        <span className="field-label">Birth date</span>
+        <span className="caption">Birth date</span>
         <PickerField
           type="date"
           hint="Tap to pick a date"
@@ -32,10 +32,11 @@ export function DateStep({ value, onChange, onNext }: Props) {
           max="2100-12-31"
           value={value}
           onChange={(event) => onChange(event.target.value)}
+          className="field-input min-h-[64px] text-[1.75rem] font-medium tracking-[-0.02em]"
         />
       </label>
       {showRangeError && (
-        <p className="mt-3 text-sm text-ink" role="alert">
+        <p className="mt-3 text-[15px] text-ink" role="alert">
           That date is outside the supported range (1900&ndash;2100). Check the year.
         </p>
       )}

@@ -26,23 +26,23 @@ export function TimeStep({ time, unknown, onTimeChange, onUnknownChange, onNext 
       primaryDisabled={!canAdvance}
     >
       <label className="flex flex-col gap-2">
-        <span className="field-label">Birth time</span>
+        <span className="caption">Birth time</span>
         <PickerField
           type="time"
           hint="Tap to pick a time"
           value={time}
           disabled={unknown}
           onChange={(event) => onTimeChange(event.target.value)}
-          className="field-input disabled:opacity-40"
+          className="field-input min-h-[64px] text-[1.75rem] font-medium tracking-[-0.02em] disabled:opacity-40"
         />
       </label>
 
-      <label className="mt-5 flex items-center gap-3 text-sm text-ink">
+      <label className="mt-4 flex min-h-[44px] items-center gap-3 text-[15px] text-ink">
         <input
           type="checkbox"
           checked={unknown}
           onChange={(event) => onUnknownChange(event.target.checked)}
-          className="h-4 w-4 accent-ink"
+          className="h-5 w-5 accent-ink"
         />
         I don&rsquo;t know my birth time
       </label>

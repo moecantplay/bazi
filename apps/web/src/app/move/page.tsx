@@ -7,8 +7,9 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/button";
+import { InkBackdrop } from "@/components/ink/ink-backdrop";
 import { downloadBackup } from "@/lib/backup";
 import { isRetiredHost, planMove } from "@/lib/move";
 
@@ -30,28 +31,39 @@ export default function MovePage() {
 
   if (tooLargeUrl === null) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-paper px-5">
-        <p className="text-[15px] text-ink-soft">Taking you to Daymaster&rsquo;s new address&hellip;</p>
-      </main>
+      <MoveFrame>
+        <p className="text-[17px] leading-relaxed text-ink-soft">Taking you to Daymaster&rsquo;s new address&hellip;</p>
+      </MoveFrame>
     );
   }
 
   return (
-    <div className="min-h-screen bg-paper">
-      <main className="mx-auto flex min-h-screen w-full max-w-app flex-col px-5 pb-10 pt-16">
-        <h1 className="font-display text-3xl text-ink">Daymaster has a new address</h1>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink-soft">
-          You&rsquo;ve saved too much to bring along on its own. Save a backup here, then choose
-          &ldquo;Restore it&rdquo; on the next screen.
-        </p>
-        <div className="mt-10 flex flex-col gap-3">
-          <Button className="w-full" onClick={downloadBackup}>
-            Save a backup
-          </Button>
-          <Button variant="secondary" className="w-full" onClick={() => window.location.replace(tooLargeUrl)}>
-            Continue to the new address
-          </Button>
-        </div>
+    <MoveFrame>
+      <h1 className="screen-title">Daymaster has a new address</h1>
+      <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">
+        You&rsquo;ve saved too much to bring along on its own. Save a backup here, then choose
+        &ldquo;Restore it&rdquo; on the next screen.
+      </p>
+      <div className="mt-10 flex flex-col gap-3">
+        <Button className="w-full" onClick={downloadBackup}>
+          Save a backup
+        </Button>
+        <Button variant="secondary" className="w-full" onClick={() => window.location.replace(tooLargeUrl)}>
+          Continue to the new address
+        </Button>
+      </div>
+    </MoveFrame>
+  );
+}
+
+/** The calm ink behind the page, the wordmark at the top, the words anchored at the foot. */
+function MoveFrame({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative min-h-screen">
+      <InkBackdrop seed="screen:move" variant="calm" region={0.5} />
+      <main className="relative z-[1] mx-auto flex min-h-screen w-full max-w-app flex-col px-5 pb-10 pt-16">
+        <p className="text-[14px] font-semibold text-ink">Daymaster</p>
+        <div className="mt-auto pt-16">{children}</div>
       </main>
     </div>
   );

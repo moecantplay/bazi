@@ -5,7 +5,31 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ground: "var(--ground)",
+        muted: "var(--text-muted)",
+        line: "var(--line)",
+        glass: "var(--glass)",
+        sheet: "var(--sheet)",
+        seal: "var(--seal)",
+        hour: {
+          easy: "var(--hour-easy)",
+          best: "var(--hour-best)",
+          rough: "var(--hour-rough)"
+        },
+        glow: {
+          wood: "var(--glow-wood)",
+          fire: "var(--glow-fire)",
+          earth: "var(--glow-earth)",
+          metal: "var(--glow-metal)",
+          water: "var(--glow-water)"
+        },
         paper: "var(--paper)",
+        "paper-3": "var(--color-paper-3)",
+        accent: "var(--color-accent)",
+        "accent-ink": "var(--color-accent-ink)",
+        band: "var(--color-band)",
+        "band-ink": "var(--color-band-ink)",
+        "band-muted": "var(--color-band-muted)",
         ink: "var(--ink)",
         "ink-soft": "var(--ink-soft)",
         cinnabar: "var(--cinnabar)",
@@ -41,16 +65,20 @@ const config: Config = {
         card: "var(--radius-card)",
         tile: "var(--radius-tile)",
         sheet: "var(--radius-sheet)",
-        field: "var(--radius-field)"
+        field: "var(--radius-field)",
+        panel: "var(--radius-panel)"
       },
       fontFamily: {
-        sans: ["var(--font-figtree)", "system-ui", "sans-serif"],
-        display: ["var(--font-bricolage)", "var(--font-figtree)", "system-ui", "sans-serif"],
-        mono: ["var(--font-space-mono)", "ui-monospace", "monospace"],
-        han: ['"Songti SC"', '"Noto Serif SC"', "serif"]
+        sans: ["var(--font-geist)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-geist)", "ui-sans-serif", "system-ui", "sans-serif"]
+      },
+      backdropBlur: {
+        glass: "var(--glass-blur)",
+        sheet: "var(--sheet-blur)"
       },
       maxWidth: {
-        app: "28rem"
+        app: "30rem",
+        wide: "72rem"
       }
     }
   },

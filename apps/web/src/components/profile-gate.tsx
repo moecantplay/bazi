@@ -69,7 +69,7 @@ export function ProfileGate({ children }: Props) {
   }, [profile, today]);
 
   if (status !== "present" || profile === null) {
-    return <div className="min-h-screen bg-paper" aria-hidden />;
+    return <div className="min-h-screen bg-ground" aria-hidden />;
   }
 
   return <>{children(profile)}</>;

@@ -39,22 +39,22 @@ export function LastStep({ value, onChange, onFinish, error }: Props) {
     >
       <SegmentedControl options={OPTIONS} value={value} onChange={onChange} ariaLabel="Sex at birth" />
 
-      <section className="card mt-6 flex flex-col gap-3 p-5" aria-label="Before your reading">
+      <section className="mt-8 flex flex-col gap-3 border-t border-line pt-6" aria-label="Before your reading">
         <p className="kicker">Before your reading</p>
-        <p className="text-[14px] leading-relaxed text-ink">{DISCLAIMER}</p>
-        <label className="flex items-start gap-3 text-sm text-ink">
+        <p className="text-[15px] leading-relaxed text-ink">{DISCLAIMER}</p>
+        <label className="flex min-h-[44px] items-start gap-3 pt-1 text-[15px] text-ink">
           <input
             type="checkbox"
             checked={acknowledged}
             onChange={(event) => setAcknowledged(event.target.checked)}
-            className="mt-0.5 h-4 w-4 accent-ink"
+            className="mt-0.5 h-5 w-5 flex-none accent-ink"
           />
           I understand this is for reflection, not advice.
         </label>
       </section>
 
       {error && (
-        <p role="alert" className="mt-4 text-sm text-ink">
+        <p role="alert" className="mt-4 text-[15px] text-ink">
           {error}
         </p>
       )}

@@ -48,9 +48,9 @@ export function ElevationProfile({ profile, today, selectedISO, onSelect }: Prop
   const pathD = useMemo(() => elevationPath(cells), [cells]);
 
   return (
-    <div className="flex flex-col gap-2">
-      <p className="kicker">Next 7 days · elevation</p>
-      <div className="relative h-24 rounded-card bg-surface p-2 shadow-card">
+    <div className="today-section">
+      <p className="kicker">The next seven days</p>
+      <div className="week-strip">
         <svg
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
@@ -60,7 +60,7 @@ export function ElevationProfile({ profile, today, selectedISO, onSelect }: Prop
           <path
             d={pathD}
             fill="none"
-            stroke="var(--ink)"
+            stroke="var(--text-muted)"
             strokeWidth="1.6"
             strokeDasharray="3 3.4"
             vectorEffect="non-scaling-stroke"
@@ -91,7 +91,7 @@ export function ElevationProfile({ profile, today, selectedISO, onSelect }: Prop
                 >
                   <span style={{ opacity: isToday ? 1 : opacity }}>
                     {isToday ? (
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-anchor text-paper">
+                      <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent text-accent-ink">
                         <svg width={15} height={15} viewBox="0 0 24 24" aria-hidden>
                           <AnimalGlyphMark animal={cell.animal} />
                         </svg>
@@ -100,7 +100,7 @@ export function ElevationProfile({ profile, today, selectedISO, onSelect }: Prop
                       <AnimalIcon animal={cell.animal} element={cell.element} size={18} decorative />
                     )}
                   </span>
-                  <span className="font-mono text-[8px] font-bold uppercase tracking-wide text-ink-soft">
+                  <span className="text-[11px] font-medium tabular-nums text-ink-soft">
                     {weekdayInitial(cell.iso)}{dayNumber}
                   </span>
                 </button>

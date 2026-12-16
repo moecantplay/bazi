@@ -62,10 +62,12 @@ export function AheadView({ profile }: Props) {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <section ref={seasonsRef} className="flex scroll-mt-6 flex-col gap-6" aria-label="Your seasons">
-        <p className="kicker">Your seasons</p>
-        <SegmentedControl options={ZOOMS} value={zoom} onChange={setZoom} ariaLabel="Which season" />
+    <div className="flex flex-col gap-14">
+      <section ref={seasonsRef} className="flex scroll-mt-6 flex-col gap-7" aria-label="Your seasons">
+        <div className="flex flex-col gap-3">
+          <p className="kicker">Your seasons</p>
+          <SegmentedControl options={ZOOMS} value={zoom} onChange={setZoom} ariaLabel="Which season" />
+        </div>
         {zoom === "month" && <MonthZoom profile={profile} pick={monthPick} onPick={openMonth} />}
         {zoom === "year" && (
           <YearZoom profile={profile} year={year} currentMonth={thisMonth} onPickYear={openYear} onOpenMonth={openMonth} />

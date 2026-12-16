@@ -8,13 +8,13 @@ export function TopicStars({ stars }: { stars: readonly StarEntry[] }) {
     <ul className="topic-stars">
       {stars.map((star, index) => (
         <li key={index} className="topic-star">
-          <span className="topic-card-title">
+          <span className="topic-star-title">
             <TokenText line={star.title} />
           </span>
-          <span className="topic-card-line">
+          <span className="topic-star-line">
             <TokenText line={star.line} />
           </span>
-          <span className="topic-card-kicker">
+          <span className="topic-star-old-name">
             Old name · <TokenText line={star.oldName} />
           </span>
         </li>

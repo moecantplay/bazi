@@ -23,7 +23,7 @@ export function TopicParagraphs({ lines }: { lines: readonly TokenLine[] }) {
   return (
     <>
       {lines.map((line, index) => (
-        <p key={index} className="text-[16px] leading-relaxed text-ink">
+        <p key={index} className="topic-body">
           <TokenText line={line} />
         </p>
       ))}
@@ -37,7 +37,7 @@ export function TopicWhereCard({ rows }: { rows: readonly TopicWhere[] }) {
       <div className="topic-card-surface">
         {rows.map((row) => (
           <div key={row.label} className="topic-where-row">
-            <span className="topic-mono-label">{row.label}</span>
+            <span className="topic-label">{row.label}</span>
             <p className="topic-where-line">
               <TokenText line={row.line} />
             </p>

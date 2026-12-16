@@ -71,7 +71,7 @@ function storeWith(profile: unknown, extra: Record<string, unknown> = {}): Recor
     people: [],
     activePersonId: null,
     theme: "system",
-    look: process.env.E2E_LOOK ?? "trail",
+    look: "dial",
     lookPromptSeen: true,
     ...extra
   };

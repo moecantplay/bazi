@@ -62,17 +62,15 @@ test("the read-more link explains how the reading works", async ({ page, context
   await expect(sheet).toHaveCount(0);
 });
 
-/** M24-15: every "What the marks mean" link opens the sheet for its own look's marks. */
+/** M24-15: every "What the marks mean" link opens the sheet for the marks drawn above it. */
 const MARKS_SHEETS = [
-  { look: "dial", topic: "marks:dial", title: "The week and the day", texts: ["dashed amber ring", "best hour"] },
-  { look: "almanac", topic: "marks:almanac", title: "The week", texts: ["Each day carries a dot"] },
-  { look: "trail", topic: "marks:trail-week", title: "The week ahead", texts: ["Each point carries that day's animal"] },
-  { look: "trail", topic: "marks:trail-route", title: "Today's route", texts: ["amber circle with an X"] }
+  { topic: "marks:trail-week", title: "The week ahead", texts: ["Each point carries that day's animal"] },
+  { topic: "marks:trail-route", title: "Today's hours", texts: ["hollow ring", "star marks your best hour"] }
 ] as const;
 
-for (const { look, topic, title, texts } of MARKS_SHEETS) {
-  test(`${look}: the ${topic} link explains the marks drawn above it`, async ({ page, context }) => {
-    await seedStore(context, { profile: FIXTURE_A, look });
+for (const { topic, title, texts } of MARKS_SHEETS) {
+  test(`the ${topic} link explains the marks drawn above it`, async ({ page, context }) => {
+    await seedStore(context, { profile: FIXTURE_A });
     await pinClock(context, `${TODAY}T09:00:00Z`);
     await page.goto("/today/");
 

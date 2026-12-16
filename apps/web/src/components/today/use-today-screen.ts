@@ -1,8 +1,8 @@
 /**
  * Everything Today needs that isn't layout: the displayed date and how to
  * move it, the screen model for that date, the streak, the live clock, and
- * the terrain stamp. Every look's composition renders from this one object,
- * so the three looks always show the same reading (DESIGN.md v5).
+ * the terrain stamp (the day's element, which picks the ground and the inks).
+ * The first screen and the reading sheet both render from this one object.
  */
 
 "use client";

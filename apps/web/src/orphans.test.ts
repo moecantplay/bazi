@@ -3,7 +3,9 @@
  * left their components behind once; this walks the imports from every
  * `app/**` route file and fails on anything no page reaches, so a removal
  * can't leave its pieces in the build again. Tests and test helpers are
- * reached by the test runner, not a page, and are skipped.
+ * reached by the test runner, not a page, and are skipped; so are type
+ * declarations and Astryx theme sources (`themes/<slug>/<name>Theme.ts`),
+ * which `astryx theme build` reads to write the module a page imports.
  */
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -26,6 +28,10 @@ function sourceFiles(directory: string): string[] {
 
 function isTestOnly(path: string): boolean {
   return /\.test\.tsx?$/.test(path) || relative(SRC, path).startsWith("lib/testing/");
+}
+
+function isBuildInput(path: string): boolean {
+  return path.endsWith(".d.ts") || /^themes\/[^/]+\/[a-zA-Z]+Theme\.ts$/.test(relative(SRC, path));
 }
 
 /** The file an import names, or null for a package import. */
@@ -51,7 +57,7 @@ function importsOf(path: string): string[] {
 
 describe("no orphan modules", () => {
   it("every module under src/ is reached from a route", () => {
-    const files = sourceFiles(SRC).filter((path) => !isTestOnly(path));
+    const files = sourceFiles(SRC).filter((path) => !isTestOnly(path) && !isBuildInput(path));
     const routes = files.filter((path) => relative(SRC, path).startsWith("app/"));
     const reached = new Set(routes);
     const queue = [...routes];

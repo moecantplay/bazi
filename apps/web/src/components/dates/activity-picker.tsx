@@ -3,7 +3,7 @@
  * modelled almanac activities. Closed, it reads as a form field (DESIGN.md v4
  * §Components .field-input) showing the chosen activity in modern words with
  * its classical category as a caption, or a placeholder before a choice. Open,
- * it drops a raised listbox beneath the field — every option carries the same
+ * it drops a frosted listbox beneath the field — every option carries the same
  * label + caption pair, the chosen one marked with an ink dot.
  *
  * Built on the combobox/listbox ARIA pattern rather than a native <select>,
@@ -156,7 +156,7 @@ export function ActivityPicker({ value, onChange }: Props) {
       >
         {selectedLabel ? (
           <span className="flex min-w-0 flex-col gap-0.5">
-            <span className="truncate text-[15px] leading-snug text-ink">{selectedLabel.label}</span>
+            <span className="truncate text-[16px] font-medium leading-snug text-ink">{selectedLabel.label}</span>
             <span className="caption truncate">{selectedLabel.classical}</span>
           </span>
         ) : (
@@ -171,7 +171,7 @@ export function ActivityPicker({ value, onChange }: Props) {
           ref={listRef}
           role="listbox"
           aria-labelledby={`${listId}-label`}
-          className="spring-in absolute left-0 right-0 top-full z-20 mt-2 max-h-[60vh] origin-top overflow-y-auto rounded-card border-ink-tint bg-paper-raised p-1 shadow-card"
+          className="spring-in sheet-surface absolute left-0 right-0 top-full z-20 mt-2 max-h-[60vh] origin-top overflow-y-auto rounded-card p-1.5 shadow-hero"
         >
           {ACTIVITY_KEYS.map((key, index) => {
             const label = ACTIVITY_LABELS[key];
@@ -186,8 +186,8 @@ export function ActivityPicker({ value, onChange }: Props) {
                 data-option={key}
                 onMouseEnter={() => setHighlighted(index)}
                 onClick={() => choose(index)}
-                className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 ${
-                  active ? "bg-surface" : ""
+                className={`flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5 ${
+                  active ? "bg-ink-tint" : ""
                 }`}
               >
                 <span className="flex min-w-0 flex-col gap-0.5">

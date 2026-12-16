@@ -3,7 +3,6 @@ import { FIXTURE_A, longDate, pinClock, seedProfile } from "./helpers";
 
 /**
  * M20-24: Today's header says nothing a reader needs the system to understand.
- * The suite runs once per look (E2E_LOOK), so each check holds in all three.
  */
 
 /** The plain-words list from packages/content/test/plain-terms.ts (VOICE.md rule 11), minus "chart", which Today's chrome may use. */
