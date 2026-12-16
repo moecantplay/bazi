@@ -17,6 +17,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseEnv } from "node:util";
+import { MOVE_PATH, RETIRED_HOST } from "../deploy-hosts.mjs";
 
 const appDir = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const outDir = join(appDir, "out");
@@ -76,6 +77,17 @@ const contentSecurityPolicy = [
 ].join("; ");
 
 const config = {
+  // The retired host serves only its service worker (which retires itself)
+  // and the move page with its scripts; everything else goes to the move page
+  // (M19.8-10). Temporary (307): browsers cache a 308 indefinitely.
+  redirects: [
+    {
+      source: `/((?!sw\\.js|_next/|${MOVE_PATH.slice(1)}).*)`,
+      has: [{ type: "host", value: RETIRED_HOST }],
+      destination: MOVE_PATH,
+      permanent: false
+    }
+  ],
   headers: [
     {
       source: "/(.*)",

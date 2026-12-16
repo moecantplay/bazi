@@ -40,7 +40,7 @@ CI (`.github/workflows/verify.yml`) runs `pnpm verify` and the E2E suite in ever
 
 ### Deploying
 
-Production is https://daymaster-nu.vercel.app, deployed by hand from the built export (no deploy on push). Link inside `out/` first — `out/` is rebuilt every time, and deploying without a link there creates a stray Vercel project:
+Production is https://dailybazi.vercel.app, deployed by hand from the built export (no deploy on push). Link inside `out/` first — `out/` is rebuilt every time, and deploying without a link there creates a stray Vercel project:
 
 ```sh
 pnpm --filter @daymaster/web build
@@ -48,6 +48,8 @@ cd apps/web/out && npx vercel link --yes --project daymaster && npx vercel deplo
 ```
 
 `out/vercel.json` (written by `scripts/write-deploy-config.mjs`) carries the security headers, including the CSP, and immutable caching for hashed assets.
+
+The old address stays attached to the project, which hands readers over to the new one with their data. Keep it attached: `apps/web/deploy-hosts.mjs` names both hosts, and `.claude/specs/m19.8-foundations/10-move-to-dailybazi/` explains the hand-over.
 
 ## Architecture
 

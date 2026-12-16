@@ -23,6 +23,8 @@ import type { FirstWeekState, LookPreference, StoredBirth, StoredPerson, StoredP
 
 export const STORE_KEY = "daymaster.store.v2";
 const STREAK_KEY = "daymaster.streak.v1";
+/** The one-time notice after a move (M19.8-10), and any data it holds aside for a backup; device-local, outside the store like the streak. */
+export const MOVED_NOTICE_KEY = "daymaster.moved-notice.v1";
 /** The onboarding draft (session-scoped). v2 since M24-05 renumbered the steps; v1 is still cleared on delete. */
 export const ONBOARDING_DRAFT_KEY = "daymaster.onboarding.v2";
 const LEGACY_ONBOARDING_DRAFT_KEY = "daymaster.onboarding.v1";
@@ -355,7 +357,7 @@ export function answerLookIntro(look: LookPreference): void {
   applyLookPreference(look);
 }
 
-/** Clears the store, the streak, and this-device transient onboarding/share-link state. Leaves nothing else behind. */
+/** Clears the store, the streak, the moved notice, and this-device transient onboarding/share-link state. Leaves nothing else behind. */
 export function deleteAllData(): void {
   if (typeof window === "undefined") {
     return;
@@ -363,6 +365,7 @@ export function deleteAllData(): void {
   try {
     window.localStorage.removeItem(STORE_KEY);
     window.localStorage.removeItem(STREAK_KEY);
+    window.localStorage.removeItem(MOVED_NOTICE_KEY);
   } catch {
     // Nothing to clean up if storage is unreachable.
   }

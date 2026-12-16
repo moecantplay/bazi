@@ -10,15 +10,28 @@
  *           shows a refresh prompt and posts SKIP_WAITING when the user opts
  *           in, so running clients are never yanked to a half-updated state.
  *
+ * retired: on the retired host (M19.8-10) this worker exists only to end the
+ *           old one. It installs and waits like any update; once the reader
+ *           accepts Refresh it deletes every cache, unregisters and stays out
+ *           of every request, so the reload reaches the server, which sends it
+ *           to the move page.
+ *
  * No cross-origin requests are ever made — only same-origin asset fetches.
- * The two INJECT lines are rewritten in out/sw.js on every build; the values
+ * The three INJECT lines are rewritten in out/sw.js on every build; the values
  * here are dev-safe fallbacks.
  */
 
 const CACHE_VERSION = "daymaster-dev"; // __INJECT_CACHE_VERSION__
 const PRECACHE = ["/"]; // __INJECT_PRECACHE__
+const RETIRED_HOST = ""; // __INJECT_RETIRED_HOST__
+
+const RETIRED = RETIRED_HOST !== "" && self.location.hostname === RETIRED_HOST;
 
 self.addEventListener("install", (event) => {
+  if (RETIRED) {
+    // Nothing will ever be served from a cache here.
+    return;
+  }
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_VERSION);
@@ -38,6 +51,11 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
+      if (RETIRED) {
+        await Promise.all(keys.map((key) => caches.delete(key)));
+        await self.registration.unregister();
+        return;
+      }
       await Promise.all(keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key)));
       await self.clients.claim();
     })()
@@ -46,7 +64,7 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
-  if (request.method !== "GET") {
+  if (RETIRED || request.method !== "GET") {
     return;
   }
   const url = new URL(request.url);

@@ -17,24 +17,30 @@ export interface BackupFile {
 
 export const BACKUP_FILENAME = "daymaster-backup.json";
 
-/** Everything currently stored, as pretty-printed JSON — null when there is no profile to back up. */
-export function serializeBackup(): string | null {
+/** Everything currently stored, as a backup envelope — null when there is no profile to back up. Also the move payload's core (M19.8-10). */
+export function backupEnvelope(): BackupFile | null {
   const store = loadStore();
   if (store.profile === null) {
     return null;
   }
-  const backup: BackupFile = {
+  return {
     app: "daymaster",
     version: 2,
     exportedAt: new Date().toISOString(),
     store
   };
-  return JSON.stringify(backup, null, 2);
+}
+
+/** Everything currently stored, as pretty-printed JSON — null when there is no profile to back up. */
+export function serializeBackup(): string | null {
+  const backup = backupEnvelope();
+  return backup === null ? null : JSON.stringify(backup, null, 2);
 }
 
 export type ImportResult = "ok" | "invalid" | "storage";
 
-function isBackup(value: unknown): value is BackupFile {
+/** Structural check shared by file restore and the move import (M19.8-10). */
+export function isBackup(value: unknown): value is BackupFile {
   if (typeof value !== "object" || value === null) {
     return false;
   }
@@ -58,13 +64,21 @@ export function importBackup(raw: string): ImportResult {
 
 /**
  * Save the backup file through the browser's download flow. Returns false
- * when there is nothing to back up. Shared by Settings and the recovery screen.
+ * when there is nothing to back up. Shared by Settings, the recovery screen,
+ * the move page and the moved notice.
  */
 export function downloadBackup(): boolean {
-  const json = serializeBackup();
-  if (json === null) {
+  const backup = backupEnvelope();
+  if (backup === null) {
     return false;
   }
+  downloadBackupFile(backup);
+  return true;
+}
+
+/** Save a given envelope as the backup file — the moved notice's copy of data it kept aside (M19.8-10). */
+export function downloadBackupFile(backup: BackupFile): void {
+  const json = JSON.stringify(backup, null, 2);
   const blob = new Blob([json], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
@@ -73,5 +87,4 @@ export function downloadBackup(): boolean {
   anchor.click();
   URL.revokeObjectURL(url);
   track({ name: "backup-downloaded" });
-  return true;
 }

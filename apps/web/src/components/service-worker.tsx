@@ -9,6 +9,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { isRetiredHost } from "@/lib/move";
 
 export function ServiceWorker() {
   const [waiting, setWaiting] = useState<globalThis.ServiceWorker | null>(null);
@@ -21,6 +22,11 @@ export function ServiceWorker() {
       return;
     }
     if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
+      return;
+    }
+    // The retired host serves only the move page; installing a worker there
+    // would just be retired again (M19.8-10).
+    if (isRetiredHost(window.location.hostname)) {
       return;
     }
 

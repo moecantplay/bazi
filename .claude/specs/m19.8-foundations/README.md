@@ -36,6 +36,7 @@ Owner, 2026-09-29: "feel free to adjust the spec/ folder and execute" — covers
 | 07 | [Docs match the code](07-docs-drift/requirements.md) | done | 01–06 |
 | 08 | [Smaller first load](08-bundle-diet/requirements.md) | done | — |
 | 09 | [E2E on phones, including WebKit](09-mobile-webkit-e2e/requirements.md) | in-progress — waits on a push | 04 |
+| 10 | [Move to dailybazi.vercel.app, profiles included](10-move-to-dailybazi/requirements.md) | in-progress | 03, 05 |
 
 ## Exit criteria
 

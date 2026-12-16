@@ -10,31 +10,46 @@ import { addDays } from "@daymaster/presentation";
 
 const STREAK_KEY = "daymaster.streak.v1";
 
-interface StoredStreak {
+export interface StoredStreak {
   count: number;
   lastOpen: string; // YYYY-MM-DD
 }
 
-function loadStreak(): StoredStreak | null {
+/** A well-formed streak rebuilt from only its known fields, or null. */
+export function parseStreak(value: unknown): StoredStreak | null {
+  if (typeof value !== "object" || value === null) {
+    return null;
+  }
+  const streak = value as Record<string, unknown>;
+  if (typeof streak.count !== "number" || typeof streak.lastOpen !== "string") {
+    return null;
+  }
+  return { count: streak.count, lastOpen: streak.lastOpen };
+}
+
+/** The stored streak, or null when there is none or it is malformed. */
+export function loadStreak(): StoredStreak | null {
   if (typeof window === "undefined") {
     return null;
   }
   try {
     const raw = window.localStorage.getItem(STREAK_KEY);
-    if (raw === null) {
-      return null;
-    }
-    const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed !== "object" || parsed === null) {
-      return null;
-    }
-    const streak = parsed as Record<string, unknown>;
-    if (typeof streak.count !== "number" || typeof streak.lastOpen !== "string") {
-      return null;
-    }
-    return { count: streak.count, lastOpen: streak.lastOpen };
+    return raw === null ? null : parseStreak(JSON.parse(raw));
   } catch {
     return null;
+  }
+}
+
+/** Replace the stored streak (the move import, M19.8-10). Returns false when storage refuses the write. */
+export function writeStreak(streak: StoredStreak): boolean {
+  if (typeof window === "undefined") {
+    return false;
+  }
+  try {
+    window.localStorage.setItem(STREAK_KEY, JSON.stringify(streak));
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -57,13 +72,8 @@ export function recordTodayOpen(todayIso: string): number {
       count = existing.count + 1;
     }
   }
-  if (typeof window !== "undefined") {
-    try {
-      window.localStorage.setItem(STREAK_KEY, JSON.stringify({ count, lastOpen: todayIso }));
-    } catch {
-      // Storage denied: the streak just won't persist.
-    }
-  }
+  // Storage denied: the streak just won't persist.
+  writeStreak({ count, lastOpen: todayIso });
   return count;
 }
 
