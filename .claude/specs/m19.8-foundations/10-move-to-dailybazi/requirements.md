@@ -1,6 +1,6 @@
 # Move to dailybazi.vercel.app, profiles included
 
-Status: in-progress · Milestone: M19.8 · Ticket: 10 · Approved by the owner 2026-12-16 (answered Q1–Q3); Q4–Q6 from the review answered the same day
+Status: done · Milestone: M19.8 · Ticket: 10 · Approved by the owner 2026-12-16 (answered Q1–Q3); Q4–Q6 from the review answered the same day · Live 2026-12-16
 
 ## Problem
 
